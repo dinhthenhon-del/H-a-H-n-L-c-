@@ -1,0 +1,162 @@
+{
+  "transforms": {
+    "nguyen-du": {
+      "x": 10,
+      "y": 212,
+      "scale": 1.61,
+      "showHalo": false,
+      "edgeBlend": 1.15,
+      "renderMode": "video",
+      "keyMode": "white",
+      "skipStartSeconds": 0.2,
+      "lockedVideo": true
+    },
+    "bui-thi-xuan": {
+      "x": 2,
+      "y": 108,
+      "scale": 1.27,
+      "showHalo": false,
+      "edgeBlend": 1.15,
+      "renderMode": "video",
+      "keyMode": "white",
+      "skipStartSeconds": 0.2,
+      "lockedVideo": true
+    },
+    "tran-nhan-tong": {
+      "x": 10,
+      "y": 54,
+      "scale": 2.11,
+      "showHalo": true,
+      "edgeBlend": 1.15,
+      "renderMode": "video",
+      "keyMode": "white",
+      "skipStartSeconds": 0.2,
+      "lockedVideo": true
+    },
+    "ly-cong-uan": {
+      "x": 0,
+      "y": 117,
+      "scale": 1.21,
+      "showHalo": false,
+      "edgeBlend": 1.15,
+      "renderMode": "video",
+      "keyMode": "green",
+      "skipStartSeconds": 0.2,
+      "lockedVideo": true
+    },
+    "ho-xuan-huong": {
+      "x": -13,
+      "y": 106,
+      "scale": 1.13,
+      "showHalo": true,
+      "edgeBlend": 1.15,
+      "renderMode": "video",
+      "keyMode": "white",
+      "skipStartSeconds": 0.2,
+      "lockedVideo": true
+    },
+    "main-char": {
+      "x": -9,
+      "y": 118,
+      "scale": 1.25,
+      "showHalo": true,
+      "edgeBlend": 1.15,
+      "renderMode": "video",
+      "keyMode": "white",
+      "skipStartSeconds": 0,
+      "lockedVideo": true
+    },
+    "van-da-hanh": {
+      "x": 19,
+      "y": 16,
+      "scale": 2.05,
+      "showHalo": false,
+      "edgeBlend": 1.15,
+      "keyMode": "green",
+      "renderMode": "video"
+    },
+    "linh-lung-quan-chua": {
+      "x": 3,
+      "y": 66,
+      "scale": 2.49,
+      "showHalo": true,
+      "edgeBlend": 1.15,
+      "renderMode": "video",
+      "keyMode": "green",
+      "skipStartSeconds": 0.2,
+      "lockedVideo": true
+    },
+    "mac-huyen-tu": {
+      "x": 38,
+      "y": 71,
+      "scale": 2.17,
+      "showHalo": true,
+      "edgeBlend": 1.15,
+      "renderMode": "video",
+      "keyMode": "green"
+    },
+    "thanh-moc-tien-quan": {
+      "x": 1,
+      "y": 43,
+      "scale": 2.03,
+      "showHalo": true,
+      "edgeBlend": 1.15,
+      "renderMode": "video",
+      "keyMode": "green",
+      "skipStartSeconds": 0.2,
+      "lockedVideo": true
+    }
+  },
+  "videos": {
+    "bui-thi-xuan": {
+      "videoLoop": "/video/custom/bui-thi-xuan.mp4",
+      "videoKeyMode": "white",
+      "skipStartSeconds": 0.2
+    },
+    "ho-xuan-huong": {
+      "videoLoop": "/video/custom/ho-xuan-huong.mp4",
+      "videoKeyMode": "white",
+      "skipStartSeconds": 0.2
+    },
+    "linh-lung-quan-chua": {
+      "videoLoop": "/video/custom/linh-lung-quan-chua.mp4",
+      "videoKeyMode": "green",
+      "skipStartSeconds": 0.2
+    },
+    "ly-cong-uan": {
+      "videoLoop": "/video/custom/ly-cong-uan.mp4",
+      "videoKeyMode": "green",
+      "skipStartSeconds": 0.2
+    },
+    "mac-huyen-tu": {
+      "videoLoop": "/video/custom/mac-huyen-tu.mp4",
+      "videoKeyMode": "green",
+      "skipStartSeconds": 0.2
+    },
+    "main-char": {
+      "videoLoop": "/video/custom/main-char.mp4",
+      "videoKeyMode": "white",
+      "skipStartSeconds": 0.2
+    },
+    "nguyen-du": {
+      "videoLoop": "/video/custom/nguyen-du.mp4",
+      "videoKeyMode": "white",
+      "skipStartSeconds": 0.2
+    },
+    "tran-nhan-tong": {
+      "videoLoop": "/video/custom/tran-nhan-tong.mp4",
+      "videoKeyMode": "white",
+      "skipStartSeconds": 0.2
+    },
+    "van-da-hanh": {
+      "videoLoop": "/video/custom/van-da-hanh.mp4",
+      "videoKeyMode": "green",
+      "skipStartSeconds": 0.2
+    },
+    "thanh-moc-tien-quan": {
+      "videoLoop": "/video/custom/thanh-moc-tien-quan.mp4",
+      "videoKeyMode": "green",
+      "skipStartSeconds": 0.2
+    }
+  }
+}

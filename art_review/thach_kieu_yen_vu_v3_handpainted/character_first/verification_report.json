@@ -1,0 +1,258 @@
+{
+  "images": {
+    "ABC_comparison.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 1.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 1.0
+    },
+    "characters_lighting_only.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 0.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 0.09087528935185185
+    },
+    "contact_shadows_only.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 0.0,
+      "alpha_max": 0.6901960968971252,
+      "visible_fraction": 0.011888985339506173
+    },
+    "V2_vs_V3_B.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 1.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 1.0
+    },
+    "A_soft\\background.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 1.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 1.0
+    },
+    "A_soft\\battlefield_ground.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 0.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 0.4565914351851852
+    },
+    "A_soft\\composite.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 1.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 1.0
+    },
+    "A_soft\\environment_effects.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 0.0,
+      "alpha_max": 0.7843137979507446,
+      "visible_fraction": 0.058817033179012344
+    },
+    "A_soft\\foreground.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 0.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 0.024175829475308643
+    },
+    "A_soft\\midground.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 0.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 0.360078125
+    },
+    "A_soft\\preview_with_characters.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 1.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 1.0
+    },
+    "B_balanced\\background.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 1.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 1.0
+    },
+    "B_balanced\\battlefield_ground.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 0.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 0.4565914351851852
+    },
+    "B_balanced\\composite.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 1.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 1.0
+    },
+    "B_balanced\\environment_effects.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 0.0,
+      "alpha_max": 0.7843137979507446,
+      "visible_fraction": 0.058817033179012344
+    },
+    "B_balanced\\foreground.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 0.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 0.024230324074074074
+    },
+    "B_balanced\\midground.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 0.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 0.36201485339506173
+    },
+    "B_balanced\\preview_with_characters.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 1.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 1.0
+    },
+    "C_character_focus\\background.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 1.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 1.0
+    },
+    "C_character_focus\\battlefield_ground.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 0.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 0.4565914351851852
+    },
+    "C_character_focus\\composite.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 1.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 1.0
+    },
+    "C_character_focus\\environment_effects.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 0.0,
+      "alpha_max": 0.7843137979507446,
+      "visible_fraction": 0.058817033179012344
+    },
+    "C_character_focus\\foreground.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 0.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 0.024322916666666666
+    },
+    "C_character_focus\\midground.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 0.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 0.36451581790123455
+    },
+    "C_character_focus\\preview_with_characters.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha_min": 1.0,
+      "alpha_max": 1.0,
+      "visible_fraction": 1.0
+    }
+  },
+  "preservation": {
+    "checked_files": 40,
+    "changed_files": []
+  },
+  "character_transforms": "verified during rendering",
+  "shadow": {
+    "max_alpha": 0.6901960968971252,
+    "covered_pixels": 24653
+  },
+  "background_comparison": {
+    "A_soft": {
+      "distant_luminance_std": 0.11500333994626999,
+      "ground_edge_mean": 0.009589683264493942,
+      "mean_rgb_chroma": 0.09827405959367752,
+      "darkening_in_shadow_pixels": 0.12164045125246048
+    },
+    "B_balanced": {
+      "distant_luminance_std": 0.07689230144023895,
+      "ground_edge_mean": 0.006301295477896929,
+      "mean_rgb_chroma": 0.062172699719667435,
+      "darkening_in_shadow_pixels": 0.1292206048965454
+    },
+    "C_character_focus": {
+      "distant_luminance_std": 0.04968596249818802,
+      "ground_edge_mean": 0.0038762527983635664,
+      "mean_rgb_chroma": 0.0441465824842453,
+      "darkening_in_shadow_pixels": 0.1359206587076187
+    }
+  }
+}

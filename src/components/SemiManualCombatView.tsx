@@ -1,0 +1,1337 @@
+import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Bot,
+  RotateCcw,
+  Shield,
+  Sparkles,
+  Check,
+  SkipForward,
+  Trophy,
+  RefreshCw,
+  Crosshair,
+  Layers,
+} from 'lucide-react';
+import {
+  Retainer,
+  FormationSlot,
+  CombatUnit,
+  FloatingCombatText,
+  Skill,
+  FactionType,
+  BattleAnimState,
+} from '../types/game';
+import { calculateRetainerStats } from '../data/mockData';
+import { getCharacterAsset } from './CharacterSprite';
+import {
+  FACTION_CONFIG,
+  HOA_GIOI_STAGES,
+  PROTOTYPE_PLAYER_ROSTER,
+  TUONG_THE_THAN_SKILLS,
+  getBattleSpriteSpec,
+  getRetainerFaction,
+} from '../data/hoaHonLucFactions';
+import { BattleGroundSprite } from './BattleGroundSprite';
+import { BattlePosition, createBattleFormation } from '../data/battleFormation';
+import { InkSkillVfxLayer } from './InkSkillVfxLayer';
+import { soundManager } from '../utils/soundManager';
+
+interface SemiManualCombatViewProps {
+  retainers: Retainer[];
+  formationSlots: FormationSlot[];
+  onExitCombat: (victory?: boolean) => void;
+}
+
+/**
+ * HỌA HỒN LỤC — CHIẾN TRƯỜNG HỌA GIỚI (VISUAL POLISH BEFORE PHASE 3)
+ * - Chuẩn hóa tỷ lệ cơ thể 2D & hòa sắc Thủy Mặc Màu Khoáng đồng bộ
+ * - Thạch Tinh Cốc, camera cố định 40.6°, 6 vị trí mỗi bên (2 trước + 4 sau)
+ * - Battle HUD tối giản chống chồng lấn: thanh HP gọn thường trực, nhãn tên & trạng thái hiện tinh tế khi chọn/hover/đến lượt
+ */
+export const SemiManualCombatView: React.FC<SemiManualCombatViewProps> = ({
+  retainers,
+  formationSlots,
+  onExitCombat,
+}) => {
+  const [usePrototypePreset, setUsePrototypePreset] = useState<boolean>(true);
+  const stage = HOA_GIOI_STAGES[0];
+
+  const buildBattleUnits = (prototypeMode: boolean): CombatUnit[] => {
+    const playerUnits: CombatUnit[] = [];
+
+    if (prototypeMode) {
+      PROTOTYPE_PLAYER_ROSTER.forEach((entry, idx) => {
+        const r = retainers.find((item) => item.id === entry.retainerId);
+        if (!r) return;
+        const stats = calculateRetainerStats(r);
+        playerUnits.push({
+          unitId: `ally-${r.id}`,
+          retainerId: r.id,
+          name: r.name,
+          title: r.title,
+          isEnemy: false,
+          isMainCharacter: false,
+          isAceSlot: true,
+          isSummon: false,
+          faction: entry.faction,
+          formationRoleLabel: entry.positionLabel,
+          gridIndex: idx + 1,
+          element: r.element,
+          rarity: r.rarity,
+          maxHp: stats.hp,
+          hp: stats.hp,
+          maxRage: 100,
+          rage: idx === 0 || idx === 1 ? 100 : 75,
+          atk: stats.atk,
+          def: stats.def,
+          spd: stats.spd + (entry.faction === 'mai-sac' ? 25 : entry.faction === 'to-tam' ? 15 : 0),
+          crit: stats.crit,
+          themeColor: FACTION_CONFIG[entry.faction].primaryColor,
+          accentColor: FACTION_CONFIG[entry.faction].secondaryColor,
+          weaponLabel: r.weaponLabel,
+          skills: r.skills.map((s) => ({ ...s, currentCooldown: 0 })),
+          buffs:
+            entry.faction === 'dieu-khac'
+              ? [{ id: `init-carve-${r.id}`, type: 'shield', name: 'Liên Kết Tượng', turnsLeft: 3 }]
+              : entry.faction === 'thao-moc'
+              ? [{ id: `init-herb-${r.id}`, type: 'heal-lotus', name: 'Hương Thảo', turnsLeft: 2 }]
+              : [],
+          isDead: false,
+        });
+      });
+    } else {
+      formationSlots.forEach((slot) => {
+        if (!slot.retainerId || playerUnits.length >= 5) return;
+        const r = retainers.find((item) => item.id === slot.retainerId);
+        if (!r) return;
+        const stats = calculateRetainerStats(r);
+        const faction = getRetainerFaction(r);
+        playerUnits.push({
+          unitId: `ally-${r.id}`,
+          retainerId: r.id,
+          name: r.name,
+          title: r.title,
+          isEnemy: false,
+          isMainCharacter: !!r.isMainCharacter,
+          isAceSlot: true,
+          isSummon: false,
+          faction,
+          formationRoleLabel: `0${playerUnits.length + 2} • ${FACTION_CONFIG[faction].name}`,
+          gridIndex: playerUnits.length + 1,
+          element: r.element,
+          rarity: r.rarity,
+          maxHp: stats.hp,
+          hp: stats.hp,
+          maxRage: 100,
+          rage: 75,
+          atk: stats.atk,
+          def: stats.def,
+          spd: stats.spd,
+          crit: stats.crit,
+          themeColor: FACTION_CONFIG[faction].primaryColor,
+          accentColor: FACTION_CONFIG[faction].secondaryColor,
+          weaponLabel: r.weaponLabel,
+          skills: r.skills.map((s) => ({ ...s, currentCooldown: 0 })),
+          buffs: [],
+          isDead: false,
+        });
+      });
+    }
+
+    // 01. Tượng Thế Thân — Đơn vị triệu hồi tuyến đầu của phe Điêu Khắc
+    const summoner = playerUnits.find((u) => u.faction === 'dieu-khac') || playerUnits[0];
+    if (summoner) {
+      const statueUnit: CombatUnit = {
+        unitId: 'ally-tuong-the-than',
+        retainerId: 'tuong-the-than',
+        name: 'Tượng Thế Thân',
+        title: `Triệu Hồi • ${summoner.name}`,
+        isEnemy: false,
+        isMainCharacter: false,
+        isAceSlot: true,
+        isSummon: true,
+        summonerUnitId: summoner.unitId,
+        faction: 'dieu-khac',
+        formationRoleLabel: '01 • Triệu Hồi Tuyến Đầu',
+        gridIndex: 0,
+        element: 'Thổ',
+        rarity: 'UR',
+        maxHp: Math.round(summoner.maxHp * 1.15),
+        hp: Math.round(summoner.maxHp * 1.15),
+        maxRage: 100,
+        rage: 50,
+        atk: Math.round(summoner.atk * 0.72),
+        def: Math.round(summoner.def * 1.35),
+        spd: Math.max(240, summoner.spd - 18),
+        crit: 220,
+        themeColor: '#607D77',
+        accentColor: '#B49A65',
+        weaponLabel: 'Bia Đá Khoáng Thạch',
+        skills: TUONG_THE_THAN_SKILLS.map((s) => ({ ...s, currentCooldown: 0 })),
+        buffs: [{ id: 'init-ttt-guard', type: 'shield', name: 'Hộ Đội -40%', turnsLeft: 9 }],
+        isDead: false,
+      };
+      playerUnits.unshift(statueUnit);
+    }
+
+    const coreAllies = playerUnits.filter((u) => !u.isSummon);
+    const avgHp = Math.round(
+      coreAllies.reduce((s, u) => s + u.maxHp, 0) / Math.max(1, coreAllies.length)
+    );
+    const avgAtk = Math.round(
+      coreAllies.reduce((s, u) => s + u.atk, 0) / Math.max(1, coreAllies.length)
+    );
+    const avgDef = Math.round(
+      coreAllies.reduce((s, u) => s + u.def, 0) / Math.max(1, coreAllies.length)
+    );
+    const avgSpd = Math.round(
+      coreAllies.reduce((s, u) => s + u.spd, 0) / Math.max(1, coreAllies.length)
+    );
+
+    const enemyUnits: CombatUnit[] = stage.enemies.map((eCfg, idx) => {
+      const baseR = retainers.find((r) => r.id === eCfg.retainerId) || retainers[0];
+      const sc = eCfg.statScale ?? 0.95;
+      return {
+        unitId: `enemy-${baseR.id}-${idx}`,
+        retainerId: baseR.id,
+        name: baseR.name,
+        title: baseR.title,
+        isEnemy: true,
+        isMainCharacter: false,
+        isAceSlot: false,
+        isSummon: false,
+        faction: eCfg.faction,
+        formationRoleLabel: eCfg.positionLabel,
+        gridIndex: idx,
+        element: baseR.element,
+        rarity: baseR.rarity,
+        maxHp: Math.round(avgHp * sc * 1.05),
+        hp: Math.round(avgHp * sc * 1.05),
+        maxRage: 100,
+        rage: idx < 2 ? 75 : 50,
+        atk: Math.round(avgAtk * sc),
+        def: Math.round(avgDef * sc),
+        spd: Math.max(220, avgSpd - 8 - idx * 7),
+        crit: 360,
+        themeColor: FACTION_CONFIG[eCfg.faction].primaryColor,
+        accentColor: FACTION_CONFIG[eCfg.faction].secondaryColor,
+        weaponLabel: baseR.weaponLabel,
+        skills: baseR.skills.map((s) => ({ ...s, currentCooldown: 0 })),
+        buffs:
+          eCfg.faction === 'dieu-khac'
+            ? [{ id: `e-carve-${idx}`, type: 'shield', name: 'Thạch Giáp', turnsLeft: 2 }]
+            : [],
+        isDead: false,
+      };
+    });
+
+    return [...playerUnits, ...enemyUnits];
+  };
+
+  const [units, setUnits] = useState<CombatUnit[]>(() => buildBattleUnits(true));
+  const [roundNumber, setRoundNumber] = useState<number>(1);
+  const [activeUnitId, setActiveUnitId] = useState<string | null>(null);
+  const [selectedSkillId, setSelectedSkillId] = useState<string | null>(null);
+  const [selectedTargetId, setSelectedTargetId] = useState<string | null>(null);
+  const [hoveredUnitId, setHoveredUnitId] = useState<string | null>(null);
+  const [isAutoMode, setIsAutoMode] = useState<boolean>(false);
+  const [isBusyAnimating, setIsBusyAnimating] = useState<boolean>(false);
+  const [showOpeningScroll, setShowOpeningScroll] = useState<boolean>(true);
+  const [battleOutcome, setBattleOutcome] = useState<'victory' | 'defeat' | null>(null);
+  const [combatLogText, setCombatLogText] = useState<string>(
+    'Họa Giới đã khai mở — Chọn kỹ năng và mục tiêu để thi triển.'
+  );
+
+  const [unitAnimStates, setUnitAnimStates] = useState<Record<string, BattleAnimState>>({});
+  const [floatingTexts, setFloatingTexts] = useState<FloatingCombatText[]>([]);
+  const [activeVfx, setActiveVfx] = useState<{
+    attackerId: string;
+    targetIds: string[];
+    faction: FactionType;
+    isUltimate: boolean;
+    isHealOrSupport: boolean;
+  } | null>(null);
+
+  const turnOrderCursorRef = useRef<number>(0);
+
+  const resetBattle = (nextPrototypeMode: boolean) => {
+    const fresh = buildBattleUnits(nextPrototypeMode);
+    setUsePrototypePreset(nextPrototypeMode);
+    setUnits(fresh);
+    setRoundNumber(1);
+    setBattleOutcome(null);
+    setSelectedSkillId(null);
+    setIsBusyAnimating(false);
+    setUnitAnimStates({});
+    setActiveVfx(null);
+    setFloatingTexts([]);
+    turnOrderCursorRef.current = 0;
+
+    const firstAlly =
+      fresh.find((u) => u.retainerId === 'ba-trieu') ||
+      fresh.find((u) => !u.isEnemy && !u.isSummon) ||
+      fresh[0];
+    const firstEnemy = fresh.find((u) => u.isEnemy) || null;
+    setActiveUnitId(firstAlly?.unitId || null);
+    setSelectedTargetId(firstEnemy?.unitId || null);
+    setCombatLogText(
+      `Đã lập trận [${stage.name}] — Lượt đầu thuộc về ${firstAlly?.name || 'Phe Ta'}.`
+    );
+  };
+
+  useEffect(() => {
+    const firstAlly =
+      units.find((u) => u.retainerId === 'ba-trieu') ||
+      units.find((u) => !u.isEnemy && !u.isSummon) ||
+      units[0];
+    const firstEnemy = units.find((u) => u.isEnemy) || null;
+    setSelectedTargetId(firstEnemy?.unitId || null);
+
+    const t = setTimeout(() => {
+      setShowOpeningScroll(false);
+      setActiveUnitId(firstAlly?.unitId || null);
+    }, 1250);
+    return () => clearTimeout(t);
+  }, []);
+
+  const turnOrderQueue = useMemo(() => {
+    const alive = units.filter((u) => !u.isDead).sort((a, b) => b.spd - a.spd);
+    if (!activeUnitId || alive.length === 0) return alive;
+    const idx = alive.findIndex((u) => u.unitId === activeUnitId);
+    if (idx === -1) return alive;
+    return [...alive.slice(idx), ...alive.slice(0, idx)];
+  }, [units, activeUnitId]);
+
+  const activeUnit = useMemo(
+    () => units.find((u) => u.unitId === activeUnitId) || null,
+    [units, activeUnitId]
+  );
+
+  const selectedSkill = useMemo(() => {
+    if (!activeUnit || !selectedSkillId) return null;
+    return activeUnit.skills.find((s) => s.id === selectedSkillId) || null;
+  }, [activeUnit, selectedSkillId]);
+
+  const selectedTargetUnit = useMemo(() => {
+    const found = units.find((u) => u.unitId === selectedTargetId && !u.isDead);
+    if (found) return found;
+    return units.find((u) => u.isEnemy && !u.isDead) || units.find((u) => !u.isDead) || null;
+  }, [units, selectedTargetId]);
+
+  const isPlayerManualTurn = Boolean(
+    activeUnit && !activeUnit.isEnemy && !activeUnit.isDead && !isAutoMode && !battleOutcome
+  );
+
+  useEffect(() => {
+    if (!activeUnit || activeUnit.isEnemy || activeUnit.isDead) {
+      setSelectedSkillId(null);
+      return;
+    }
+    const usable =
+      activeUnit.skills.find((s) => {
+        const cd = s.currentCooldown || 0;
+        const cost = s.rageCost || 0;
+        return cd === 0 && activeUnit.rage >= cost;
+      }) || activeUnit.skills[activeUnit.skills.length - 1];
+    setSelectedSkillId(usable?.id || null);
+
+    if (usable) {
+      const wantsAlly =
+        usable.targetType === 'all-allies' ||
+        usable.targetType === 'single-ally' ||
+        usable.targetType === 'self';
+      if (wantsAlly) {
+        const lowestAlly = units
+          .filter((u) => !u.isEnemy && !u.isDead)
+          .sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0];
+        if (lowestAlly) setSelectedTargetId(lowestAlly.unitId);
+      } else {
+        const currentTarget = units.find((u) => u.unitId === selectedTargetId && u.isEnemy && !u.isDead);
+        if (!currentTarget) {
+          const firstAliveEnemy = units.find((u) => u.isEnemy && !u.isDead);
+          if (firstAliveEnemy) setSelectedTargetId(firstAliveEnemy.unitId);
+        }
+      }
+    }
+  }, [activeUnitId]);
+
+  const spawnFloatingText = (
+    unitId: string,
+    text: string,
+    kind: FloatingCombatText['kind'],
+    subText?: string
+  ) => {
+    const id = `${Date.now()}-${Math.random()}`;
+    setFloatingTexts((prev) => [...prev, { id, unitId, text, subText, kind }]);
+    setTimeout(() => {
+      setFloatingTexts((prev) => prev.filter((item) => item.id !== id));
+    }, 1250);
+  };
+
+  const advanceTurn = (currentUnits: CombatUnit[]) => {
+    const aliveCoreAllies = currentUnits.filter((u) => !u.isEnemy && !u.isSummon && !u.isDead);
+    const aliveEnemies = currentUnits.filter((u) => u.isEnemy && !u.isDead);
+
+    if (aliveEnemies.length === 0) {
+      setBattleOutcome('victory');
+      setIsBusyAnimating(false);
+      return;
+    }
+    if (aliveCoreAllies.length === 0) {
+      setBattleOutcome('defeat');
+      setIsBusyAnimating(false);
+      return;
+    }
+
+    const aliveSorted = currentUnits.filter((u) => !u.isDead).sort((a, b) => b.spd - a.spd);
+    turnOrderCursorRef.current = (turnOrderCursorRef.current + 1) % aliveSorted.length;
+    if (turnOrderCursorRef.current === 0) {
+      setRoundNumber((r) => r + 1);
+    }
+
+    const nextUnit = aliveSorted[turnOrderCursorRef.current];
+    setActiveUnitId(nextUnit.unitId);
+    setIsBusyAnimating(false);
+  };
+
+  const executeSkillAction = (attacker: CombatUnit, skill: Skill, primaryTarget: CombatUnit) => {
+    if (isBusyAnimating || battleOutcome) return;
+    setIsBusyAnimating(true);
+    soundManager.playSfx('skill');
+
+    const attackerFaction: FactionType = attacker.faction || 'mai-sac';
+    const isUltimate = skill.type === 'Tuyệt Kỹ Nộ';
+    const isHealOrSupport =
+      skill.effectType === 'heal' ||
+      skill.effectType === 'shield' ||
+      skill.targetType === 'all-allies' ||
+      skill.targetType === 'self';
+
+    let targets: CombatUnit[] = [];
+    if (skill.targetType === 'all-enemies') {
+      targets = units.filter((u) => u.isEnemy !== attacker.isEnemy && !u.isDead);
+    } else if (skill.targetType === 'all-allies') {
+      targets = units.filter((u) => u.isEnemy === attacker.isEnemy && !u.isDead);
+    } else if (skill.targetType === 'self') {
+      targets = [attacker];
+    } else {
+      targets = [primaryTarget];
+    }
+
+    setCombatLogText(
+      `[${FACTION_CONFIG[attackerFaction].name}] ${attacker.name} thi triển «${skill.name}»`
+    );
+
+    const castAnim: BattleAnimState =
+      skill.type === 'Đánh Thường' || skill.type === 'Thiên Phú' ? 'attack' : 'skill';
+    setUnitAnimStates((prev) => ({ ...prev, [attacker.unitId]: castAnim }));
+
+    setTimeout(() => {
+      setActiveVfx({
+        attackerId: attacker.unitId,
+        targetIds: targets.map((t) => t.unitId),
+        faction: attackerFaction,
+        isUltimate,
+        isHealOrSupport,
+      });
+
+      if (!isHealOrSupport) {
+        setUnitAnimStates((prev) => {
+          const next = { ...prev };
+          targets.forEach((t) => {
+            if (!t.isDead) next[t.unitId] = 'hit';
+          });
+          return next;
+        });
+      }
+
+      setUnits((prevUnits) => {
+        const nextUnits = prevUnits.map((u) => ({
+          ...u,
+          skills: u.skills.map((s) => ({ ...s })),
+          buffs: u.buffs.map((b) => ({ ...b })),
+        }));
+
+        const att = nextUnits.find((u) => u.unitId === attacker.unitId);
+        if (!att) return prevUnits;
+
+        att.skills.forEach((s) => {
+          if (s.currentCooldown && s.currentCooldown > 0) {
+            s.currentCooldown = Math.max(0, s.currentCooldown - 1);
+          }
+          if (s.id === skill.id && skill.cooldown > 0) {
+            s.currentCooldown = skill.cooldown;
+          }
+        });
+
+        if (skill.rageCost && skill.rageCost > 0) {
+          att.rage = Math.max(0, att.rage - skill.rageCost);
+        } else {
+          att.rage = Math.min(att.maxRage, att.rage + 25);
+        }
+
+        const livingStatue = nextUnits.find((u) => u.isSummon && !u.isEnemy && !u.isDead);
+
+        targets.forEach((tInfo) => {
+          const target = nextUnits.find((u) => u.unitId === tInfo.unitId);
+          if (!target || target.isDead) return;
+
+          if (skill.effectType === 'heal') {
+            const healAmount = Math.round(att.atk * skill.multiplier * (0.95 + Math.random() * 0.1));
+            target.hp = Math.min(target.maxHp, target.hp + healAmount);
+            spawnFloatingText(target.unitId, `+${healAmount}`, 'heal', 'Hồi Sinh');
+            if (!target.buffs.some((b) => b.type === 'heal-lotus')) {
+              target.buffs.push({
+                id: `herb-${Date.now()}-${Math.random()}`,
+                type: 'heal-lotus',
+                name: 'Linh Thảo',
+                turnsLeft: 2,
+              });
+            }
+          } else if (skill.effectType === 'shield') {
+            const shieldBoost = Math.round(att.atk * 0.65);
+            target.hp = Math.min(target.maxHp, target.hp + shieldBoost);
+            spawnFloatingText(
+              target.unitId,
+              `+${shieldBoost}`,
+              'heal',
+              skill.effectLabel || 'Hộ Ấn'
+            );
+            if (!target.buffs.some((b) => b.type === 'shield')) {
+              target.buffs.push({
+                id: `shd-${Date.now()}-${Math.random()}`,
+                type: 'shield',
+                name: skill.effectLabel || 'Hộ Ấn',
+                turnsLeft: 2,
+              });
+            }
+          } else {
+            const critChance = attackerFaction === 'mai-sac' ? 0.52 : 0.28;
+            const isCrit = Math.random() < critChance || isUltimate;
+            const rawDmg = Math.max(
+              380,
+              (att.atk * skill.multiplier - target.def * 0.34) * (isCrit ? 1.55 : 1.0)
+            );
+            let finalDmg = Math.round(rawDmg * (0.94 + Math.random() * 0.12));
+
+            if (!target.isEnemy && !target.isSummon && livingStatue && !livingStatue.isDead) {
+              const absorbed = Math.round(finalDmg * 0.4);
+              finalDmg = Math.max(120, finalDmg - absorbed);
+              livingStatue.hp = Math.max(0, livingStatue.hp - absorbed);
+              spawnFloatingText(livingStatue.unitId, `-${absorbed}`, 'buff', 'Chắn Đòn');
+              if (livingStatue.hp <= 0) {
+                livingStatue.isDead = true;
+                livingStatue.buffs = [];
+              }
+            }
+
+            target.hp = Math.max(0, target.hp - finalDmg);
+            target.rage = Math.min(target.maxRage, target.rage + 15);
+
+            spawnFloatingText(
+              target.unitId,
+              `-${finalDmg}`,
+              isCrit ? 'crit' : 'damage',
+              isCrit ? 'Bạo Kích' : undefined
+            );
+
+            if (skill.effectType === 'drain-rage') {
+              target.rage = Math.max(0, target.rage - 25);
+              setTimeout(() => spawnFloatingText(target.unitId, '-25 Linh', 'rage'), 180);
+            }
+
+            if (
+              (skill.effectType === 'stun' || attackerFaction === 'to-tam') &&
+              Math.random() < (skill.effectType === 'stun' ? 0.85 : 0.35) &&
+              target.hp > 0
+            ) {
+              if (!target.buffs.some((b) => b.type === 'stun')) {
+                target.buffs.push({
+                  id: `bind-${Date.now()}-${Math.random()}`,
+                  type: 'stun',
+                  name: attackerFaction === 'to-tam' ? 'Trói Tơ' : 'Trấn Áp',
+                  turnsLeft: 1,
+                });
+                setTimeout(() => {
+                  spawnFloatingText(
+                    target.unitId,
+                    attackerFaction === 'to-tam' ? 'Trói Buộc' : 'Choáng',
+                    'control'
+                  );
+                }, 200);
+              }
+            }
+
+            if (target.hp <= 0) {
+              target.isDead = true;
+              target.buffs = [];
+            }
+          }
+        });
+
+        const dieuKhacMaster = nextUnits.find(
+          (u) => !u.isEnemy && !u.isSummon && u.faction === 'dieu-khac'
+        );
+        if (dieuKhacMaster?.isDead && livingStatue && !livingStatue.isDead) {
+          livingStatue.hp = 0;
+          livingStatue.isDead = true;
+          spawnFloatingText(livingStatue.unitId, 'Tượng Tan', 'control');
+        }
+
+        setTimeout(() => {
+          setActiveVfx(null);
+          setUnitAnimStates((prev) => {
+            const clean: Record<string, BattleAnimState> = {};
+            nextUnits.forEach((u) => {
+              clean[u.unitId] = u.isDead ? 'defeat' : 'idle';
+            });
+            return { ...prev, ...clean };
+          });
+          advanceTurn(nextUnits);
+        }, 520);
+
+        return nextUnits;
+      });
+    }, 220);
+  };
+
+  const handleEndTurnGuard = () => {
+    if (!activeUnit || !isPlayerManualTurn || isBusyAnimating) return;
+    setIsBusyAnimating(true);
+    setCombatLogText(`${activeUnit.name} thu thế điều tức (+25 Linh Lực).`);
+    spawnFloatingText(activeUnit.unitId, '+25 Linh', 'buff', 'Điều Tức');
+
+    setUnits((prev) => {
+      const next = prev.map((u) =>
+        u.unitId === activeUnit.unitId
+          ? { ...u, rage: Math.min(u.maxRage, u.rage + 25) }
+          : u
+      );
+      setTimeout(() => advanceTurn(next), 380);
+      return next;
+    });
+  };
+
+  const handleConfirmSkillAction = () => {
+    if (!activeUnit || !selectedSkill || !isPlayerManualTurn || isBusyAnimating) return;
+    const onCd = (selectedSkill.currentCooldown || 0) > 0;
+    const noRage = (selectedSkill.rageCost || 0) > activeUnit.rage;
+    if (onCd || noRage) return;
+
+    const wantsAlly =
+      selectedSkill.targetType === 'all-allies' ||
+      selectedSkill.targetType === 'single-ally' ||
+      selectedSkill.targetType === 'self';
+
+    let target = selectedTargetUnit;
+    if (!target || target.isDead || (wantsAlly && target.isEnemy) || (!wantsAlly && !target.isEnemy)) {
+      target = wantsAlly
+        ? units.find((u) => !u.isEnemy && !u.isDead) || activeUnit
+        : units.find((u) => u.isEnemy && !u.isDead) || null;
+    }
+
+    if (target) {
+      executeSkillAction(activeUnit, selectedSkill, target);
+    }
+  };
+
+  useEffect(() => {
+    if (showOpeningScroll || !activeUnit || battleOutcome || isBusyAnimating) return;
+
+    const stunBuff = activeUnit.buffs.find((b) => b.type === 'stun');
+    if (stunBuff) {
+      setIsBusyAnimating(true);
+      setCombatLogText(`${activeUnit.name} đang chịu [${stunBuff.name}], bỏ qua lượt.`);
+      spawnFloatingText(activeUnit.unitId, stunBuff.name, 'control');
+      const st = setTimeout(() => {
+        setUnits((prev) => {
+          const next = prev.map((u) =>
+            u.unitId === activeUnit.unitId
+              ? { ...u, buffs: u.buffs.filter((b) => b.type !== 'stun') }
+              : u
+          );
+          setTimeout(() => advanceTurn(next), 180);
+          return next;
+        });
+      }, 880);
+      return () => clearTimeout(st);
+    }
+
+    if (activeUnit.isEnemy || isAutoMode) {
+      const aiTimer = setTimeout(() => {
+        const usable = activeUnit.skills.filter((s) => {
+          if (s.currentCooldown && s.currentCooldown > 0) return false;
+          if (s.rageCost && activeUnit.rage < s.rageCost) return false;
+          return true;
+        });
+        const chosenSkill = usable[0] || activeUnit.skills[activeUnit.skills.length - 1];
+        const wantsAlly =
+          chosenSkill.effectType === 'heal' ||
+          chosenSkill.effectType === 'shield' ||
+          chosenSkill.targetType === 'all-allies' ||
+          chosenSkill.targetType === 'self';
+
+        const allies = units.filter((u) => u.isEnemy === activeUnit.isEnemy && !u.isDead);
+        const foes = units.filter((u) => u.isEnemy !== activeUnit.isEnemy && !u.isDead);
+        const target = wantsAlly
+          ? allies.sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0] || activeUnit
+          : foes[Math.floor(Math.random() * foes.length)] || foes[0];
+
+        if (target) {
+          executeSkillAction(activeUnit, chosenSkill, target);
+        }
+      }, 720);
+      return () => clearTimeout(aiTimer);
+    }
+  }, [activeUnitId, showOpeningScroll, isAutoMode, battleOutcome, isBusyAnimating]);
+
+  const handleUnitClick = (clicked: CombatUnit) => {
+    if (clicked.isDead) return;
+    setSelectedTargetId(clicked.unitId);
+
+    if (isPlayerManualTurn && selectedSkill && !isBusyAnimating) {
+      const wantsAlly =
+        selectedSkill.targetType === 'all-allies' ||
+        selectedSkill.targetType === 'single-ally' ||
+        selectedSkill.targetType === 'self';
+      const validDirectCast = (wantsAlly && !clicked.isEnemy) || (!wantsAlly && clicked.isEnemy);
+      if (validDirectCast && selectedTargetId === clicked.unitId) {
+        executeSkillAction(activeUnit!, selectedSkill, clicked);
+      }
+    }
+  };
+
+  const playerUnits = units.filter((u) => !u.isEnemy);
+  const enemyUnits = units.filter((u) => u.isEnemy);
+
+  const battlePositions = useMemo(() => createBattleFormation(units), [units]);
+  const positionOf = (unitId?: string) => battlePositions.find(p => p.unitId === unitId);
+  // Show contextual tether highlight when Linh Lung or Tượng Thế Thân is active/selected/hovered
+  const statueUnit = playerUnits.find((u) => u.isSummon && !u.isDead);
+  const summonerUnit = playerUnits.find((u) => !u.isSummon && u.faction === 'dieu-khac' && !u.isDead);
+  const highlightTether = Boolean(
+    statueUnit &&
+      summonerUnit &&
+      (activeUnitId === statueUnit.unitId ||
+        activeUnitId === summonerUnit.unitId ||
+        selectedTargetId === statueUnit.unitId ||
+        selectedTargetId === summonerUnit.unitId ||
+        hoveredUnitId === statueUnit.unitId ||
+        hoveredUnitId === summonerUnit.unitId)
+  );
+
+  // Reusable clean unit renderer (Persistent minimal HP bar + Contextual hover/selected/active nameplate)
+  const renderCombatUnit = (
+    unit: CombatUnit,
+    coord: BattlePosition,
+    idx: number
+  ) => {
+    const faction = unit.faction || 'mai-sac';
+    const fMeta = FACTION_CONFIG[faction];
+    const fallbackAsset = getCharacterAsset(unit.retainerId);
+    const spriteSpec = getBattleSpriteSpec(unit.retainerId, fallbackAsset.cutout, fallbackAsset.head);
+
+    const isActive = activeUnitId === unit.unitId;
+    const isSelected = selectedTargetUnit?.unitId === unit.unitId;
+    const isHovered = hoveredUnitId === unit.unitId;
+    const showDetailedPlate = isActive || isSelected || isHovered;
+    const isHitByVfx = activeVfx?.targetIds.includes(unit.unitId);
+    const unitFloating = floatingTexts.filter((f) => f.unitId === unit.unitId);
+    const animState: BattleAnimState = unit.isDead
+      ? 'defeat'
+      : unitAnimStates[unit.unitId] || 'idle';
+
+    return (
+      <div
+        key={unit.unitId}
+        data-unit-id={unit.unitId}
+        data-position-id={coord.id}
+        data-row={coord.row}
+        data-side={coord.side}
+        onClick={() => handleUnitClick(unit)}
+        onMouseEnter={() => setHoveredUnitId(unit.unitId)}
+        onMouseLeave={() => setHoveredUnitId((cur) => (cur === unit.unitId ? null : cur))}
+        style={{
+          left: `${coord.groundAnchor.x}%`,
+          top: `${coord.groundAnchor.y}%`,
+          width: `calc(13cqh * ${coord.characterScale})`,
+          height: `calc(17cqh * ${coord.characterScale})`,
+          transform: 'translate(-50%, -100%)',
+          zIndex: isHovered || isActive ? 36 : isSelected ? 33 : Math.round(coord.groundAnchor.y / 3),
+        }}
+        className="absolute flex flex-col items-center cursor-pointer group"
+      >
+        {/* CONTEXTUAL OVERHEAD LABEL (Only expands on Active / Selected / Hover -> zero clutter!) */}
+        <div className="absolute bottom-full h-7 flex flex-col items-center justify-end mb-0.5 z-30 pointer-events-none">
+          <AnimatePresence>
+            {showDetailedPlate && !unit.isDead && (
+              <motion.div
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 4 }}
+                transition={{ duration: 0.16 }}
+                className="flex items-center gap-1 px-2 py-0.5 rounded-sm border shadow-sm whitespace-nowrap"
+                style={{
+                  backgroundColor: '#E9E0CC',
+                  borderColor: isSelected && unit.isEnemy ? '#A33A32' : isActive ? '#A33A32' : '#675A4C',
+                }}
+              >
+                {isSelected && unit.isEnemy && (
+                  <Crosshair className="w-3 h-3 text-[#A33A32] shrink-0" />
+                )}
+                <span
+                  className="px-1 rounded-sm text-[8px] font-serif font-black text-[#E9E0CC]"
+                  style={{ backgroundColor: unit.isSummon ? '#607D77' : fMeta.primaryColor }}
+                >
+                  {unit.isSummon ? 'Tượng' : fMeta.sealChar}
+                </span>
+                <span className="text-[11px] font-serif font-extrabold text-[#242521]">
+                  {unit.name}
+                </span>
+                {unit.buffs.length > 0 && (
+                  <span className="text-[9px] font-bold text-[#607D77] pl-1 border-l border-[#675A4C]/40">
+                    {unit.buffs[0].name}
+                  </span>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* 2D HAND-DRAWN 2.5D PUPPET */}
+        <div className="relative w-full h-full">
+          <BattleGroundSprite retainerId={unit.retainerId} name={unit.name} position={coord} animState={animState} />
+          {/* Mineral Ink-Wash VFX Overlay */}
+          {isHitByVfx && activeVfx && (
+            <InkSkillVfxLayer
+              faction={activeVfx.faction}
+              isUltimate={activeVfx.isUltimate}
+              isHealOrSupport={activeVfx.isHealOrSupport}
+            />
+          )}
+
+          {/* Floating Calligraphy Damage / Heal / Control Numbers */}
+          <AnimatePresence>
+            {unitFloating.map((ft) => (
+              <motion.div
+                key={ft.id}
+                initial={{ y: 6, opacity: 1, scale: 0.85 }}
+                animate={{ y: -56, opacity: 0, scale: ft.kind === 'crit' ? 1.2 : 1.04 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 1.1 }}
+                className="absolute -top-2 inset-x-0 flex flex-col items-center pointer-events-none z-50"
+              >
+                {ft.subText && (
+                  <span
+                    className="text-[9px] font-serif font-black uppercase px-1.5 py-0.2 rounded-sm bg-[#E9E0CC]/95 border border-[#675A4C]/50 whitespace-nowrap"
+                    style={{
+                      color:
+                        ft.kind === 'heal'
+                          ? '#607D77'
+                          : ft.kind === 'buff'
+                          ? '#675A4C'
+                          : '#A33A32',
+                    }}
+                  >
+                    {ft.subText}
+                  </span>
+                )}
+                <span
+                  className="font-serif font-black whitespace-nowrap drop-shadow-[0_1px_1px_rgba(233,224,204,0.95)]"
+                  style={{
+                    fontSize: ft.kind === 'crit' ? '24px' : '19px',
+                    color:
+                      ft.kind === 'heal'
+                        ? '#4D7060'
+                        : ft.kind === 'buff'
+                        ? '#607D77'
+                        : ft.kind === 'control'
+                        ? '#4D3652'
+                        : '#A33A32',
+                  }}
+                >
+                  {ft.text}
+                </span>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+
+        {/* PERSISTENT ULTRA-CLEAN UNDER-FOOT HP & ENERGY BAR (Zero overlap with heads!) */}
+        {!unit.isDead && (
+          <div className="absolute top-full mt-1 flex items-center gap-1 z-30 pointer-events-none">
+            <span
+              className="w-2 h-2 rounded-full border border-[#242521]/70 shrink-0"
+              style={{ backgroundColor: unit.isSummon ? '#B49A65' : fMeta.primaryColor }}
+            />
+            <div className="w-20 bg-[#242521]/85 p-[1.5px] rounded-[2px] space-y-[1.5px] shadow-sm">
+              <div className="h-[5px] bg-[#E9E0CC]/25 overflow-hidden">
+                <div
+                  className="h-full transition-all duration-300"
+                  style={{
+                    width: `${(unit.hp / unit.maxHp) * 100}%`,
+                    backgroundColor: unit.isEnemy
+                      ? '#A33A32'
+                      : unit.isSummon
+                      ? '#B49A65'
+                      : '#607D77',
+                  }}
+                />
+              </div>
+              <div className="h-[2.5px] bg-[#E9E0CC]/20 overflow-hidden">
+                <div
+                  className="h-full transition-all duration-300"
+                  style={{
+                    width: `${(unit.rage / unit.maxRage) * 100}%`,
+                    backgroundColor: '#C8B99B',
+                  }}
+                />
+              </div>
+            </div>
+            {unit.buffs.some((b) => b.type === 'stun') && (
+              <span className="w-2 h-2 rounded-full bg-[#A33A32] animate-pulse" />
+            )}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <div
+      className="relative w-full h-full overflow-hidden select-none"
+      style={{ backgroundColor: '#E9E0CC', color: '#242521', containerType: 'size' }}
+      data-battlefield="thach-tinh-coc"
+    >
+      {/* A continuous stone floor shared by all twelve camera-projected anchors. */}
+      <img
+        src="/assets/environments/thach_tinh_coc_v1/background.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-fill pointer-events-none"
+        draggable={false}
+        decoding="async"
+      />
+      {/* ================= LAYER 4: 2D HAND-DRAWN COMBATANTS ================= */}
+      <div className="relative z-20 w-full h-full">
+        {/* Refined Carved Mineral Tether: Linh Lung (Điêu Khắc) -> Tượng Thế Thân (01) */}
+        {statueUnit && summonerUnit && (
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="absolute inset-0 w-full h-full pointer-events-none z-15"
+          >
+            <motion.path
+              d={`M ${positionOf(summonerUnit.unitId)?.groundAnchor.x ?? 0} ${positionOf(summonerUnit.unitId)?.groundAnchor.y ?? 0} L ${positionOf(statueUnit.unitId)?.groundAnchor.x ?? 0} ${positionOf(statueUnit.unitId)?.groundAnchor.y ?? 0}`}
+              fill="none"
+              stroke={highlightTether ? '#607D77' : '#77766A'}
+              strokeWidth={highlightTether ? '0.35' : '0.18'}
+              strokeDasharray="1.0 1.0"
+              animate={{
+                opacity: highlightTether ? [0.55, 0.92, 0.55] : 0.28,
+              }}
+              transition={{ duration: 2.2, repeat: Infinity }}
+            />
+          </svg>
+        )}
+
+        {battlePositions.map((position, idx) => {
+          const unit = units.find(u => u.unitId === position.unitId);
+          return unit ? renderCombatUnit(unit, position, idx) : (
+            <div key={position.id} data-position-id={position.id} data-row={position.row}
+              data-side={position.side} data-empty="true" role="img"
+              aria-label={`${position.id} · ${position.row === 'front' ? 'Hàng trước' : 'Hàng sau'} · Trống`}
+              className="absolute pointer-events-none text-center text-[#77766A]/70"
+              style={{ left: `${position.groundAnchor.x}%`, top: `${position.groundAnchor.y}%`, transform: 'translate(-50%, -50%)', width: '7cqh' }}>
+              <div className="h-2 rounded-[50%] border border-dashed border-[#77766A]/35" />
+              <span className="text-[8px]">{position.id} · Trống</span>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* ========================================================================
+          POLISHED MINERAL INK-WASH BATTLE HUD (CLEAN, SPACIOUS, ZERO CLUTTER)
+         ======================================================================== */}
+
+      {/* TOP-LEFT: Compact Stage Seal & Round Counter */}
+      <div className="absolute top-3 left-4 z-40 flex items-center gap-2">
+        <div className="flex items-center bg-[#E9E0CC]/95 border border-[#242521]/85 rounded-sm shadow-sm overflow-hidden">
+          <div className="px-2.5 py-1 bg-[#A33A32] text-[#E9E0CC] font-serif font-black text-center leading-tight">
+            <div className="text-[8px] uppercase tracking-widest opacity-90">Hiệp</div>
+            <div className="text-lg leading-none">{roundNumber}</div>
+          </div>
+          <div className="px-2.5 py-1">
+            <div className="font-serif font-black text-xs text-[#242521] leading-tight">
+              {stage.name}
+            </div>
+            <div className="text-[9px] font-medium text-[#675A4C]">Thủy Mặc Họa Giới</div>
+          </div>
+        </div>
+
+        <button
+          onClick={() => resetBattle(!usePrototypePreset)}
+          className="px-2.5 py-1.5 rounded-sm bg-[#E9E0CC]/90 hover:bg-[#DFD2B8] border border-[#675A4C]/70 text-[#242521] text-[10px] font-bold flex items-center gap-1 shadow-sm"
+          title="Chuyển giữa Đội Prototype 4 Phe và Đội Hình Đang Bố Trận"
+        >
+          <Layers className="w-3 h-3 text-[#607D77]" />
+          <span>{usePrototypePreset ? 'Đội 4 Phe' : 'Đội Của Bạn'}</span>
+        </button>
+
+        <button
+          onClick={() => resetBattle(usePrototypePreset)}
+          className="p-1.5 rounded-sm bg-[#E9E0CC]/90 hover:bg-[#DFD2B8] border border-[#675A4C]/70 text-[#242521] shadow-sm"
+          title="Đấu lại trận này"
+        >
+          <RefreshCw className="w-3.5 h-3.5" />
+        </button>
+      </div>
+
+      {/* TOP-CENTER (HUD #1): CLEAN TURN ORDER TIMELINE */}
+      <div className="absolute top-3 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center">
+        <div className="bg-[#E9E0CC]/95 border border-[#242521]/85 rounded-sm px-3 py-1 shadow-sm flex items-center gap-2">
+          <span className="text-[9px] font-serif font-black uppercase tracking-wider text-[#675A4C] pr-2 border-r border-[#675A4C]/35">
+            Thứ Tự
+          </span>
+          <div className="flex items-center gap-1.5">
+            {turnOrderQueue.slice(0, 7).map((u, i) => {
+              const fac = u.faction || 'mai-sac';
+              const fMeta = FACTION_CONFIG[fac];
+              const fallback = getCharacterAsset(u.retainerId);
+              const spec = getBattleSpriteSpec(u.retainerId, fallback.cutout, fallback.head);
+              const isCurrent = i === 0;
+
+              return (
+                <button
+                  key={u.unitId}
+                  onClick={() => setSelectedTargetId(u.unitId)}
+                  title={`${u.name} (${fMeta.name}) • Tốc độ ${u.spd}`}
+                  className={`relative flex items-center justify-center rounded-full border-2 transition-all overflow-hidden ${
+                    isCurrent ? 'w-9 h-9 scale-105 shadow' : 'w-7 h-7 opacity-85 hover:opacity-100'
+                  }`}
+                  style={{
+                    borderColor: isCurrent ? '#A33A32' : u.isEnemy ? '#A33A32' : '#607D77',
+                    backgroundColor: '#E9E0CC',
+                  }}
+                >
+                  <img
+                    src={spec.portrait}
+                    alt={u.name}
+                    className="w-full h-full object-cover object-top"
+                    draggable={false}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <div className="mt-1 px-2.5 py-0.5 rounded-sm bg-[#242521]/80 text-[#E9E0CC] text-[10px] font-medium">
+          {combatLogText}
+        </div>
+      </div>
+
+      {/* TOP-RIGHT (HUD #12): STREAMLINED SELECTED TARGET INSPECTOR + EXIT */}
+      <div className="absolute top-3 right-4 z-40 flex items-start gap-2">
+        {selectedTargetUnit && (() => {
+          const fac = selectedTargetUnit.faction || 'mai-sac';
+          const fMeta = FACTION_CONFIG[fac];
+          const fallback = getCharacterAsset(selectedTargetUnit.retainerId);
+          const spec = getBattleSpriteSpec(selectedTargetUnit.retainerId, fallback.cutout, fallback.head);
+          const statueAlive = Boolean(statueUnit);
+
+          return (
+            <div className="bg-[#E9E0CC]/95 border border-[#242521]/85 rounded-sm px-2.5 py-1.5 shadow-sm w-60">
+              <div className="flex items-center gap-2">
+                <div
+                  className="w-10 h-10 rounded-full border-2 overflow-hidden shrink-0 bg-[#E9E0CC]"
+                  style={{ borderColor: selectedTargetUnit.isEnemy ? '#A33A32' : '#607D77' }}
+                >
+                  <img
+                    src={spec.portrait}
+                    alt={selectedTargetUnit.name}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-serif font-black text-xs text-[#242521] truncate">
+                      {selectedTargetUnit.name}
+                    </span>
+                    <span
+                      className="px-1.5 py-0.2 rounded-sm text-[8px] font-bold text-[#E9E0CC] shrink-0"
+                      style={{ backgroundColor: fMeta.primaryColor }}
+                    >
+                      {fMeta.name}
+                    </span>
+                  </div>
+                  <div className="mt-1 flex items-center justify-between text-[10px] font-bold text-[#242521]">
+                    <span>
+                      HP {selectedTargetUnit.hp.toLocaleString()}/{selectedTargetUnit.maxHp.toLocaleString()}
+                    </span>
+                    <span className="text-[#607D77]">Linh {selectedTargetUnit.rage}</span>
+                  </div>
+                  <div className="text-[9px] text-[#675A4C] truncate mt-0.5">
+                    {!selectedTargetUnit.isEnemy && !selectedTargetUnit.isSummon && statueAlive
+                      ? '🛡 Thế Thân chắn 40% sát thương'
+                      : selectedTargetUnit.buffs.length > 0
+                      ? selectedTargetUnit.buffs.map((b) => b.name).join(' • ')
+                      : selectedTargetUnit.formationRoleLabel || fMeta.roleSummary}
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
+
+        <button
+          onClick={() => onExitCombat(false)}
+          className="px-3 py-1.5 rounded-sm bg-[#E9E0CC]/95 hover:bg-[#DFD2B8] border border-[#242521]/85 text-[#242521] font-serif font-black text-xs shadow-sm flex items-center gap-1"
+        >
+          <RotateCcw className="w-3.5 h-3.5 text-[#A33A32]" />
+          <span>Rời</span>
+        </button>
+      </div>
+
+      {/* ================= BOTTOM INK-SCROLL COMMAND DOCK (RESPONSIVE 1280px–1920px) ================= */}
+      <div className="absolute bottom-3 inset-x-4 z-40 flex items-end justify-between gap-2.5 pointer-events-none">
+        {/* BOTTOM-LEFT: Active Unit Portrait + Faction Seal + Resource Bars */}
+        {activeUnit && (() => {
+          const fac = activeUnit.faction || 'mai-sac';
+          const fMeta = FACTION_CONFIG[fac];
+          const fallback = getCharacterAsset(activeUnit.retainerId);
+          const spec = getBattleSpriteSpec(activeUnit.retainerId, fallback.cutout, fallback.head);
+
+          return (
+            <div className="pointer-events-auto flex items-center gap-2.5 bg-[#E9E0CC]/96 border border-[#242521]/85 rounded-sm px-3 py-2 shadow-md w-64 shrink-0">
+              <div className="relative shrink-0">
+                <div
+                  className="w-14 h-14 rounded-sm border-2 overflow-hidden bg-[#E9E0CC]"
+                  style={{ borderColor: fMeta.primaryColor }}
+                >
+                  <img
+                    src={spec.portrait}
+                    alt={activeUnit.name}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <span className="absolute -bottom-1 -right-1 px-1 py-0.2 rounded-sm text-[8px] font-serif font-black text-[#E9E0CC] bg-[#A33A32] border border-[#E9E0CC]">
+                  {fMeta.sealChar}
+                </span>
+              </div>
+
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between">
+                  <span className="font-serif font-black text-sm text-[#242521] truncate">
+                    {activeUnit.name}
+                  </span>
+                  <span className="text-[9px] font-bold text-[#675A4C] shrink-0">{fMeta.name}</span>
+                </div>
+                <div className="mt-1.5 space-y-1">
+                  <div className="flex items-center gap-1.5 text-[9px] font-bold">
+                    <span className="text-[#607D77] w-6">HP</span>
+                    <div className="flex-1 h-1.5 bg-[#C8B99B] border border-[#242521]/35 overflow-hidden">
+                      <div
+                        className="h-full bg-[#607D77] transition-all"
+                        style={{ width: `${(activeUnit.hp / activeUnit.maxHp) * 100}%` }}
+                      />
+                    </div>
+                    <span className="text-[#242521] w-9 text-right">{activeUnit.hp}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[9px] font-bold">
+                    <span className="text-[#A33A32] w-6">Linh</span>
+                    <div className="flex-1 h-1.5 bg-[#C8B99B] border border-[#242521]/35 overflow-hidden">
+                      <div
+                        className="h-full bg-[#B49A65] transition-all"
+                        style={{ width: `${(activeUnit.rage / activeUnit.maxRage) * 100}%` }}
+                      />
+                    </div>
+                    <span className="text-[#242521] w-9 text-right">{activeUnit.rage}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* BOTTOM-CENTER: 4 SKILL CARDS ON XUAN PAPER */}
+        <div className="pointer-events-auto flex-1 flex justify-center min-w-0">
+          {isPlayerManualTurn && activeUnit ? (
+            <div className="bg-[#E9E0CC]/96 border border-[#242521]/85 rounded-sm px-2.5 py-2 shadow-md flex items-center gap-2 max-w-full overflow-x-auto">
+              {activeUnit.skills.map((skill, idx) => {
+                const onCd = (skill.currentCooldown || 0) > 0;
+                const noRage = (skill.rageCost || 0) > activeUnit.rage;
+                const disabled = onCd || noRage || isBusyAnimating;
+                const isSelected = selectedSkillId === skill.id;
+                const fMeta = FACTION_CONFIG[activeUnit.faction || 'mai-sac'];
+
+                return (
+                  <button
+                    key={skill.id}
+                    disabled={disabled}
+                    onClick={() => setSelectedSkillId(skill.id)}
+                    title={skill.description}
+                    className={`relative w-32 lg:w-36 shrink-0 text-left px-2 py-1.5 rounded-sm border transition-all ${
+                      disabled
+                        ? 'opacity-45 bg-[#C8B99B]/50 border-[#77766A] cursor-not-allowed'
+                        : isSelected
+                        ? 'bg-[#F7F1E3] border-[#A33A32] ring-1 ring-[#A33A32] -translate-y-0.5 shadow-sm'
+                        : 'bg-[#E9E0CC] border-[#675A4C]/60 hover:border-[#242521]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1 mb-0.5">
+                      <span
+                        className="px-1 py-0.2 rounded-sm text-[8px] font-black uppercase text-[#E9E0CC]"
+                        style={{ backgroundColor: idx === 0 ? '#A33A32' : fMeta.primaryColor }}
+                      >
+                        {idx === 0 ? 'Tuyệt Kỹ' : idx === 3 ? 'Cơ Bản' : 'Chiêu'}
+                      </span>
+                      {onCd ? (
+                        <span className="text-[9px] font-black text-[#A33A32]">
+                          {skill.currentCooldown}L
+                        </span>
+                      ) : skill.rageCost ? (
+                        <span className="text-[9px] font-bold text-[#675A4C]">
+                          {skill.rageCost} Linh
+                        </span>
+                      ) : (
+                        <span className="text-[9px] font-bold text-[#607D77]">+25</span>
+                      )}
+                    </div>
+                    <div className="font-serif font-black text-[11px] text-[#242521] truncate">
+                      {skill.name}
+                    </div>
+                    <div className="text-[9px] text-[#675A4C] truncate mt-0.5">
+                      {skill.effectLabel || (idx === 3 ? 'Tấn công cơ bản' : 'Tác động chiến thuật')}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="bg-[#E9E0CC]/95 border border-[#242521]/85 rounded-sm px-4 py-2.5 shadow-sm flex items-center gap-2 text-xs font-serif font-bold text-[#242521]">
+              <Sparkles className="w-3.5 h-3.5 text-[#A33A32] animate-spin" />
+              <span>
+                {activeUnit
+                  ? `${activeUnit.name} đang xuất chiêu...`
+                  : 'Đang khai mở Họa Giới...'}
+              </span>
+            </div>
+          )}
+        </div>
+
+        {/* BOTTOM-RIGHT (HUD #11): CONFIRM ACTION, END TURN & AUTO */}
+        <div className="pointer-events-auto flex flex-col items-end gap-1.5 shrink-0">
+          <button
+            onClick={() => setIsAutoMode((v) => !v)}
+            className={`px-2.5 py-1 rounded-sm border text-[11px] font-bold flex items-center gap-1 shadow-sm transition-colors ${
+              isAutoMode
+                ? 'bg-[#607D77] border-[#242521] text-[#E9E0CC]'
+                : 'bg-[#E9E0CC]/95 border-[#675A4C]/70 text-[#242521] hover:bg-[#DFD2B8]'
+            }`}
+          >
+            <Bot className="w-3.5 h-3.5" />
+            <span>{isAutoMode ? 'Đang Tự Động' : 'Tự Động'}</span>
+          </button>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              disabled={!isPlayerManualTurn || isBusyAnimating}
+              onClick={handleEndTurnGuard}
+              className="px-3 py-2 rounded-sm bg-[#E9E0CC]/96 hover:bg-[#DFD2B8] disabled:opacity-45 border border-[#242521]/85 text-[#242521] font-serif font-black text-xs flex items-center gap-1 shadow-sm"
+            >
+              <SkipForward className="w-3.5 h-3.5 text-[#675A4C]" />
+              <span>Kết Lượt</span>
+            </button>
+
+            <button
+              disabled={!isPlayerManualTurn || !selectedSkill || isBusyAnimating}
+              onClick={handleConfirmSkillAction}
+              className="px-4 py-2 rounded-sm bg-[#A33A32] hover:bg-[#8E312A] disabled:opacity-45 border border-[#242521] text-[#E9E0CC] font-serif font-black text-xs flex items-center gap-1.5 shadow-md"
+            >
+              <Check className="w-3.5 h-3.5" />
+              <span>Xác Nhận</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* ================= OPENING INK-SCROLL BANNER ================= */}
+      <AnimatePresence>
+        {showOpeningScroll && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-[#242521]/40 backdrop-blur-[1.5px] flex items-center justify-center pointer-events-none"
+          >
+            <motion.div
+              initial={{ scaleX: 0.3, opacity: 0 }}
+              animate={{ scaleX: 1, opacity: 1 }}
+              exit={{ scaleX: 0.45, opacity: 0 }}
+              transition={{ duration: 0.38, ease: 'easeOut' }}
+              className="bg-[#E9E0CC] border-y-2 border-[#242521] px-14 py-6 shadow-xl flex flex-col items-center"
+            >
+              <div className="flex items-center gap-2.5 mb-1">
+                <span className="px-2 py-0.5 bg-[#A33A32] text-[#E9E0CC] font-serif font-black text-[11px] rounded-sm">
+                  Họa Hồn Lục
+                </span>
+                <span className="text-xs font-bold tracking-widest uppercase text-[#675A4C]">
+                  {stage.name}
+                </span>
+              </div>
+              <h2 className="font-serif font-black text-4xl tracking-[0.16em] text-[#242521]">
+                KHAI HỌA GIAO TRANH
+              </h2>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ================= VICTORY / DEFEAT MODAL ================= */}
+      <AnimatePresence>
+        {battleOutcome && (
+          <div className="fixed inset-0 z-50 bg-[#242521]/60 backdrop-blur-xs flex items-center justify-center p-4">
+            <motion.div
+              initial={{ scale: 0.92, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className="w-full max-w-md bg-[#E9E0CC] border-2 border-[#242521] rounded-md p-6 text-center text-[#242521] shadow-2xl"
+            >
+              <div
+                className="w-14 h-14 mx-auto mb-3 rounded-full border-2 border-[#242521] flex items-center justify-center text-[#E9E0CC]"
+                style={{ backgroundColor: battleOutcome === 'victory' ? '#607D77' : '#A33A32' }}
+              >
+                {battleOutcome === 'victory' ? (
+                  <Trophy className="w-7 h-7" />
+                ) : (
+                  <Shield className="w-7 h-7" />
+                )}
+              </div>
+              <h2 className="font-serif font-black text-2xl text-[#242521] mb-2">
+                {battleOutcome === 'victory' ? 'TOÀN THẮNG HỌA GIỚI' : 'TẠM LUI DƯỠNG SỨC'}
+              </h2>
+              <p className="text-xs text-[#675A4C] mb-5 leading-relaxed">
+                {battleOutcome === 'victory'
+                  ? 'Bốn phe Tùy Tùng cùng Tượng Thế Thân đã vượt qua Thạch Kiều Yên Vũ (+2 Cửu Chuyển Tiên Đan, +20,000 Bạc).'
+                  : 'Hãy tận dụng Tượng Thế Thân chắn đòn và phối hợp Tơ Tằm — Thảo Mộc rồi tái chiến.'}
+              </p>
+              <div className="flex items-center gap-2.5">
+                <button
+                  onClick={() => resetBattle(usePrototypePreset)}
+                  className="flex-1 py-2 rounded-sm bg-[#C8B99B] hover:bg-[#B49A65] border border-[#242521] text-[#242521] font-serif font-black text-sm"
+                >
+                  Đấu Lại
+                </button>
+                <button
+                  onClick={() => onExitCombat(battleOutcome === 'victory')}
+                  className="flex-1 py-2 rounded-sm bg-[#A33A32] hover:bg-[#8E312A] border border-[#242521] text-[#E9E0CC] font-serif font-black text-sm"
+                >
+                  Xác Nhận
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};

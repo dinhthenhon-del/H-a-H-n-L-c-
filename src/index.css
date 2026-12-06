@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    background-color: #0b0705;
+    color: #fdf6e2;
+  }
+}
+
+/* Custom Scrollbar for ancient parchment style */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(62, 36, 21, 0.4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d4af37, #8b5a2b);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f3cf55;
+}
+
+/* Crisp HD Artwork Enhancement Filter */
+.hd-crisp-art {
+  filter: url(#hd-sharpen-filter) contrast(1.06) saturate(1.1) brightness(1.02);
+  image-rendering: -webkit-optimize-contrast;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.hd-crisp-bg {
+  filter: url(#hd-sharpen-subtle) contrast(1.04) saturate(1.08);
+  backface-visibility: hidden;
+}
+
+/* 2.5D Spine-style Idle Breathing & Cloth Sway Keyframes */
+@keyframes spineIdleBreathe {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1) scaleX(1) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-2.5px) scaleY(1.022) scaleX(0.994) rotate(0.45deg);
+  }
+  70% {
+    transform: translateY(-1px) scaleY(1.012) scaleX(1.005) rotate(-0.35deg);
+  }
+}
+
+/* Upper torso & weapon subtle sway */
+@keyframes spineUpperTorsoSway {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-0.8deg) scale(1.015);
+  }
+}
+
+/* Lower silk robe & ribbon wind wave */
+@keyframes spineClothWave {
+  0%, 100% {
+    transform: skewX(0deg) scaleX(1);
+  }
+  33% {
+    transform: skewX(1.1deg) scaleX(1.012);
+  }
+  66% {
+    transform: skewX(-0.9deg) scaleX(0.992);
+  }
+}
+
+/* Metallic Weapon & Golden Embroidery Shimmer Sweep */
+@keyframes weaponSheenSweep {
+  0% {
+    transform: translateX(-160%) rotate(25deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  35% {
+    transform: translateX(180%) rotate(25deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(180%) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-10%) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(110%) translateX(80px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes spiritOrbFloat {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(0.85);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-28px) translateX(8px) scale(1.25);
+    opacity: 0.9;
+  }
+}
+
+.animate-spine-breathe {
+  transform-origin: 50% 96%;
+  animation: spineIdleBreathe 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-spine-torso {
+  transform-origin: 50% 75%;
+  animation: spineUpperTorsoSway 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-spine-cloth {
+  transform-origin: 50% 20%;
+  animation: spineClothWave 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-weapon-sheen {
+  animation: weaponSheenSweep 5.5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.5s ease-in-out infinite;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}

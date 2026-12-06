@@ -1,0 +1,866 @@
+[
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\App.tsx",
+    "Hash": "F3BD601020A3A8BB085D3C03E5E12AB953643336E9A98CD4A4E413C8D8602379"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\index.css",
+    "Hash": "C1C6504A59619FECEA99C97B5164E728468BCEC095554310608F7C90DE2ACCCE"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\main.tsx",
+    "Hash": "25EF2A73D2726B89343FA06EF568C56A16FA707854EF6EB085F051E22590768F"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\BattleCharacterPuppet.tsx",
+    "Hash": "B9405BCDA6615C68DE49289E2EEA4F78C5C4121AEA9A8982AF0CDB55F83F4E31"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\CharacterDetailView.tsx",
+    "Hash": "08A903DB1B379764F4CD75AD325DA1EC49C60635547B0FC8C91CF0A2E073AAB0"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\CharacterSprite.tsx",
+    "Hash": "7EC062999457357BB7B4D083BD3A36A3BC68A479652DA2287320882931E2566C"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\DestinyCreationModal.tsx",
+    "Hash": "2B0E43832AED4E9452A8C1EF9FE36BF2BEC69E43F1CBE1F60A515CEAA803628C"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\ExplorationMapView.tsx",
+    "Hash": "6D3D1D15907BDBCFAA01FC0FB04E011D1D212421EBA39DE2E48D2A5C1FEDE33E"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\FictionalCreatorModal.tsx",
+    "Hash": "F79003F640BE5AB3E8EC9947A02AD47C1F4989110D020E8DD5363AFEBFA709EA"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\InkSkillVfxLayer.tsx",
+    "Hash": "230FE626944075A0A76850817A958B4C0455DD842F307B5129C22288FC72EF3F"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\OriginalArchiveDrawer.tsx",
+    "Hash": "0EFD1D1FD126C50E9645BDAD15BAAA9B8D6121CA4074ED996C08BE10A4C4D46B"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\RetainerCodexModal.tsx",
+    "Hash": "59403653CDBAB64F6FA9862B7630B6CA71F8C83C388C160AF3F5E22F17A22534"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\SemiManualCombatView.tsx",
+    "Hash": "0DADD1CABA8CBD37DC96560334BBA46D0FCF22D259AD453DAB0E8ECB0618A6C1"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\SkillIconBadge.tsx",
+    "Hash": "A9BDA0D79015C9CE05F40C000C516B7D4CD5D95B12005C9658740B06FEBD0CD8"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\SkillVfxLayer.tsx",
+    "Hash": "2E2548511F304047ADE8A64C49A901431818F79C8C4D009AECBCD3BAED6025DC"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\SquadFormationView.tsx",
+    "Hash": "101DD0DFF8FC1622AA54BE93A38E314BF1E9F3ECE05641016AF7C1121F157F75"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\data\\geminiPrompts.ts",
+    "Hash": "BD5AE541CFBB6B6D02D0EF3CF99EEF84862A0089810CBAA830227A9DC43F0C21"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\data\\hoaHonLucFactions.ts",
+    "Hash": "D82D90F23C20DD0AFE0233C4DFEED39CB1CE29CE84E26D30CBDDC8086047402D"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\data\\mockData.ts",
+    "Hash": "0B8C54A6668E845633ACA26B9831AFB3451287F8FE743EAD4D1FB00CDBC68A88"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\data\\savedLayouts.json",
+    "Hash": "50216B550C4E2B58EF7FCF9BD9C0BAD07C683C579C0EFCB12D03E6DDE70D3FEF"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\types\\game.ts",
+    "Hash": "E2B27DC51704CF6E29DD177282504CB77C0BC6E34A568826159DC92693057FA6"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\utils\\soundManager.ts",
+    "Hash": "694015819148C76A828E6D53A8168F0364080205A2EEF4F40ADA66A7F3FD36C7"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\0b9263f0-83cf-40c7-8b14-8e0159b873c2.png",
+    "Hash": "05F6DB8842C7A492CC6D780EE217BD7FDA474ABF7D73CB7DDF438D91917F77CA"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\0c17d4e3-ea87-4974-96d7-2b37e1f2233b.png",
+    "Hash": "0438796702A0F21B948ECC890D83C579BA61DBAF8384EAFAFE0B3C2276B20F8E"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\14e1d5f2-6677-413b-b6c5-1cecc6115423.png",
+    "Hash": "E70E1230794F9CD64AD4AD34353F38C49DE5A388882972E2203031E104D7CBC3"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\60ea2136-278c-47bf-ae60-64fe32c1107f.png",
+    "Hash": "B1EDEAA43166C3B19A9850D360FF6C804F75C3E720E145144A0C20FA782B3FF5"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\6373b91f-fd60-4e0e-ab5c-e4c93e28f5c8.png",
+    "Hash": "E6CB8BA9F770071F4BC863E069AB632DCEC069B22B29C9D7F7AA89BF93D9A2E4"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\6c551d0a-7e11-4cec-8a1d-ba5d30c40070.png",
+    "Hash": "6E4207FC5F566CDCB405A40E2E0992457EDA5C80D09C5A41D7896668A591D958"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\7fe77fc5-1bd0-4a4b-8dd3-fa1035c65efc.png",
+    "Hash": "8930D2AB7A192A8ED6CE7AD712957675E9E4A48B28316C76BDEB0CD40E397F3D"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\83435fcd-1b65-4c76-95f1-d55ab8bfa019.png",
+    "Hash": "0979A6DBBB71B2098F6A6234E0B5FCCAC822B270C20F491C0C7DE8EAC8DACC06"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\9303ffed-6d8e-4929-bb73-3daf2194d702.png",
+    "Hash": "C39C82C21CD5A4050B8196A38F6BD75D582ED57AC76467B73114CE14D5D0F1CE"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\95ca0889-0d60-4ea5-b27a-62a1a704c979.png",
+    "Hash": "716B96598A0025B21468208E6A5A452092581BE5B3B4EEDD3EB85B6659D68CE7"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\9821b997-8a68-4085-8dab-f3cb37166192.png",
+    "Hash": "558929D8C012E553B81C999D1DFAA231A46B91F670E75E86BBAA39CD7CFB8399"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\bg_bo_tran_clean.jpg",
+    "Hash": "B299F3EFDC9DFF31185530F2F7DEF1E2145DD53BB73E229A9FB062AC46340271"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\bg_camp.webp",
+    "Hash": "A93DA19AA94F6563AC0AEEC08EB344735BAAC9160CD1AAB009C249F23E53CF2B"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\bg_combat_courtyard_sym.jpg",
+    "Hash": "22E0684EFC1E24E97F6CD38727997ABA7A12170D2C71CCEA3C867D2BD3C3A0FC"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\bg_combat_throne_clean.jpg",
+    "Hash": "715AA6505A0D8614FCBC43AB2B4FD13C5046FE2217E7429269BA2E5A7C079B81"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\bg_palace.webp",
+    "Hash": "E67FEEC9A6C1C2F20E4EFAB29BC71F2455778A03F3DF053EA06906BB9B0CF13F"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\bg_scholar.webp",
+    "Hash": "C8E0C3948E045BD06997E66789C4D5E08D073CAD610823DFC17EF60AE1FCD1C8"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\bg_temple.webp",
+    "Hash": "8BD701AFCC501E3B76A01716D5ECBAC78F172DC1C3EC45469C9BDC62F0FE56CE"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\d238cb21-6638-40ae-82bf-63fa2fe850d9.png",
+    "Hash": "1AA230894CE2295DA7B27E0F61CCC438B59229723191D03C2DC7F0EAAE6FF82A"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\danh_sach_tuy_tung_clean.jpg",
+    "Hash": "88BF470F4415A1611B5723B5A0D35621BC2D8298F5AD471226A0565432265CCE"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\danh_sach_tuy_tung.png",
+    "Hash": "EBF9D4F87FCA5FFB765C381855F052037D8F9A98B4135B2E919CA5F81AA40A68"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\f48ef6b0-e3e4-423a-9116-9d5be1a4b661.png",
+    "Hash": "AA144431C11B2D75674F286F3732D8CEB05B6C508466E4AA5B6C57A9F53A45C5"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\fa99dbc7-37c4-4ba4-9363-68f5610d541c.png",
+    "Hash": "995B2F7219D092F31636FFE2548531A1E315375189FA984873DD7E1E3893B78A"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\Gemini_Generated_Image_mev0kdmev0kdmev0.png",
+    "Hash": "AB22A89673E51E6CDBD0DCEFC1332BBFB8F8C37BFA92A48E960B9681E1E59316"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\pedestal_dong_son.png",
+    "Hash": "18AA8453A1E44AEA882D5AAC28C44EECBAAA763C9E3143C6ACD2F8E1EFB7E95D"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\combat\\battle_linh_lung.png",
+    "Hash": "18929CA8429BCEE32CD0BB21C01F65BE0FFA2F38C8AC2B9E6D977537C127E122"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\combat\\battle_ly_cong_uan_side.png",
+    "Hash": "61C93EDD1812BAE6E0A0C2CA1AFC3796BD54B21D6A27FA1933FECC75261D1189"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\combat\\battle_mac_huyen_tu.png",
+    "Hash": "F32288B38F9E134ADEF4415D639411092ED956979F9FD930BA7C03696B5637B6"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\combat\\battle_thien_su.png",
+    "Hash": "3F686E4A82BE22A7C24520F0C42BE195E33D29F4D3DC2EA11A2BD07E60522C37"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\combat\\portrait_linh_lung.png",
+    "Hash": "F03A32742A31BA26DA11C98E4A00CA6E9435852B6CD04C170F001EB51CD6C9D6"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\combat\\portrait_mac_huyen_tu.png",
+    "Hash": "7B0E2BC3390DD37ED94F4F1CB5E0D6144B241468C701A2A47DB7CD7AB72A0903"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\combat\\portrait_thien_su.png",
+    "Hash": "F990AD39726614DD3AB347A9C4EFAEFCBA3E5464B3E99926A419C84B5E315FD3"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\combat\\portrait_tuong_the_than.png",
+    "Hash": "A30B3E3788B1968443A34F227B324EC7EA2DAF91984F12B598A40B82D9DB5D3A"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\bridge_main_char.png",
+    "Hash": "3AE2F0A475D7F7AE4ACB51CEBD9171B2951840B8ACBB86D7BF70F35AF79A02F7"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\card_ba_trieu.png",
+    "Hash": "7133460D840F0818F792BEC255CCFCCB32DC21040A291A7BF47F9AEC6DAB2266"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\card_bui_thi_xuan.png",
+    "Hash": "E3FC1CABD90261CF512CF8F9D2719B9C72170999FA30855500DAEBD8B7B463B5"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\card_dinh_bo_linh.png",
+    "Hash": "8B6E4F049563099827B8D2E5A157D9F8D9611E2F4187F5E2F9C42D4B37B54985"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\card_duong_tam_kha.png",
+    "Hash": "F37E178385755A6F7536D2300BC06450FDCC896E00BAA51723DB0A7AD5CF2843"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\card_ly_cong_uan.png",
+    "Hash": "83BCB955A04B19AF1E3F0CFF1E14DAA60BEE769BFBC094CB2DBFAE7117FC4363"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\card_main_char.png",
+    "Hash": "B8FC601099C483A7A40E8DFB3406B6EFC53B06807A8457E519CFC270F32E5272"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\card_nguyen_du.png",
+    "Hash": "E99295BCD75702CDB85A740106EB8C14D6AF1670B939DDD95D56BF5D9E19626E"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\card_tran_nhan_tong.png",
+    "Hash": "EB16BA4237A0A0793D0919652B1BDE35A4D7F58323191D7227B1A86DE9E52977"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\char_ba_trieu.png",
+    "Hash": "E49B5DC59D3FA1E82890D908ADC76E0935BBE85279DE8DA32ABE125CA10EDC62"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\char_bui_thi_xuan.png",
+    "Hash": "C944103BFEA49E84F10009138EF06520EF780161D2552218E140ECA5B44D8ED4"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\char_dinh_bo_linh.png",
+    "Hash": "33D19E0F99D6E5878021D942B1B954AB61AC8CECF39F39F154492F8900D4C38F"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\char_duong_tam_kha.png",
+    "Hash": "E33B5190F1B9063EF8FE853E7E80A028014919694E4671B8E04FC88FBB83EF43"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\char_ly_cong_uan.png",
+    "Hash": "F805EF6A2B6E5070812F98EF216F1B40EDC16786392223F23CD335D9E66B1C77"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\char_main_char.png",
+    "Hash": "033E5AB3326D852DD15CA19F9C117CF8DF1057F18981829985648891B245AD6B"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\char_nguyen_du.png",
+    "Hash": "330ACA3EF4A9155E69E8CC95A74721603287AAD3C0CDF078A20C2825060F8FFA"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\char_tran_nhan_tong.png",
+    "Hash": "645C991293CDB8AFC7B61C16F95993921C0250243E5AD99C43CFD15BB629D6BB"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\combat_skill_1.png",
+    "Hash": "F28B3C508698A6021D8F385BAEE2CE1CCA1E69656A88EC2D0B4555696B2B50B4"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\combat_skill_2.png",
+    "Hash": "8408CEC07CA6C986D1744AD47EA9FBFDC3CCE8D519A84704F663C016B67F239D"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\combat_skill_3.png",
+    "Hash": "D34B20AC98EE181B67B1F6330C40B669706251F318D4FE9031C22769B480B8E6"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\combat_skill_4.png",
+    "Hash": "D69574A8A3491ACC76A862C0C5544687F7BE3AE5831FB1C6EA0DA2A3D404C1D5"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\cutout_ba_trieu.png",
+    "Hash": "CA852B9A5132324CC7ECC95DD856009ECBE7DE82F36496F4A8F1E6DD5DB9618F"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\cutout_bui_thi_xuan.png",
+    "Hash": "682604A8595859F74DA5532E5A9C213E5D3213AD925848914BC2A3AE5910568B"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\cutout_destiny_hoa_nam.png",
+    "Hash": "6BF2D6C0C5FD8A89918D72BD1541FAB0144F68BE6A2829CFFC2C1640031ADA70"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\cutout_destiny_hoa_nu.png",
+    "Hash": "806F89CA56604C9E75754831B965D63F991B0C7C8E50281131F18B02F9CAD6A1"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\cutout_destiny_kim_nam.png",
+    "Hash": "A341E4FCE61746E8D308A898D2B2AEBDB223BEBA230C278EE8231CA1568C59F6"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\cutout_destiny_moc_nam.png",
+    "Hash": "B11E782CEADE1BB7841FDFB065BAC334697D8756A383792D6FB128719790C38A"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\cutout_destiny_tho_nam.png",
+    "Hash": "A57756121E5654C053AEB6533402104A392C964E4ABE482081F95E1255468CA4"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\cutout_destiny_thuy_nam.png",
+    "Hash": "90EF2ECA6507B1FC50CCA775CD91A1736690F30A8506CBE6B63DAB6AE399C027"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\cutout_dinh_bo_linh.png",
+    "Hash": "61DE5A5B19805DAB9D4C25600B81A0D163211D58F871F5DFB3F1C05C10668539"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\cutout_duong_tam_kha.png",
+    "Hash": "4C305AD1DDABAE3198029550A95FECD0C667D0863F8E0F36F691AEA2BC55A36B"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\cutout_ly_cong_uan.png",
+    "Hash": "E05591EF47C9289F2FC6F3B764C556FE9882BC47240C82AB43643F23DB9B4D22"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\cutout_main_char.png",
+    "Hash": "8B5DFFA262519B5A4BA26D2FF0AC0045F26E3C65E155A108D59F73EA41A1B786"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\cutout_nguyen_du.png",
+    "Hash": "D9B8BD899E11C6E31125E965FF619FD16018CA82F3BF0015C597E33D0D2AD9E9"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\cutout_tran_nhan_tong.png",
+    "Hash": "1658F2FCF117BBC880403BE9B0291DDB3AA64E9E7388B09FF120F492B7C92148"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\destiny_hoa_nam.png",
+    "Hash": "FA20E051E53537A725275C497BBAE6820EBBE74F6A6C0E33F5406373B2B7E477"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\destiny_hoa_nu.png",
+    "Hash": "A37EE530BA48CD1918A4562503DF842FC3105B88A9657AAC5BA248BB7F0DA1E5"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\destiny_kim_nam.png",
+    "Hash": "336438DC65BF5518A3E5F2562811CD5D50047F64EC0714C7B39146704B0B27DA"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\destiny_moc_nam.png",
+    "Hash": "5B0C18A1B2F43729849F9FE747FDC40B1227753149AC572F830072EC8245B799"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\destiny_tho_nam.png",
+    "Hash": "140821359EC31706383861D8D217D309FAFF6074317C5823055766BFC9D9C6C2"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\destiny_thuy_nam.png",
+    "Hash": "168BE1716BC97000CEB09045014286FC8D532CAC17DE202A2B7674EFDBE2CC4B"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\fan_khai_chien.png",
+    "Hash": "E363B83E4BFA64240A7DDFD2F127209BD71C0F5DD40B85D1ADE5F8D55AF6C5DB"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\head_ba_trieu.png",
+    "Hash": "05DFA434957A264F925940996CFC897678C03F2B7F5D0BBDF123BE166127E8B2"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\head_bui_thi_xuan.png",
+    "Hash": "066D6DBCA41078FF61D026A7C72B7CDB4FAEA2E7448B9AA8E6B1F2C1D5DFA321"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\head_dinh_bo_linh.png",
+    "Hash": "4ED5D0A5579B19B240391DB1F88BDBCAFDE15D20F925FE233A819B5BC68101FC"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\head_duong_tam_kha.png",
+    "Hash": "7F321DCE6323C7B2F9BD22DB51159172FEC1EB3D876E9F3964B6DF3EAB7EBD4F"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\head_ho_xuan_huong.png",
+    "Hash": "D543D6290F7ADE2151DDF09AFCEDAE4FC734392330C41F37AF6101FC0B381E44"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\head_lan_ong.png",
+    "Hash": "9C3EEED50126767BC78F5EBC3FC63D0B0ED7C46FBAEEA91E4C82CC59162829BD"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\head_ly_cong_uan.png",
+    "Hash": "E6D68183FDC2FE340F7E4B534A1A4C3C44FE527DE3AC350F8F6EEE7CBCC1FBDF"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\head_main_char.png",
+    "Hash": "F2E7251C64F6871C7C8440D47C49B7DAC94B7C832E2B1F955BA46946706B3BED"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\head_nguyen_du.png",
+    "Hash": "677DD4669502246B020A433E652BA049AB6815A39FC80242DD837289C738DDD0"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\head_tran_nhan_tong.png",
+    "Hash": "E4EC7ACD90C75AD20428737F658514C14810B78B20573D08CDD5C2B6D999D47A"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\icon_bo_tran.png",
+    "Hash": "F9BE4D2A6C99C55E4727BE86271B2BFE387C5709490A7381D3B1313522B4FD02"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\icon_tuy_tung.png",
+    "Hash": "466DF272A2694070FCD2B662DC72C15812DE5D4D9886827BA2C9C4008379A4E3"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\pill_1.png",
+    "Hash": "8F6E90DB607BD3D96D406E5A9215775766EA53A4BE787D9ECF0CC790186829C7"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\pill_2.png",
+    "Hash": "C735C3B071B6BA87FD70A4724C0F0ACD85E732E96F9FA9B7CCCB04D079DE573B"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\pill_3.png",
+    "Hash": "D08DAC9C6ABF8FE26EC831224A5AB015D1183F9E5930EC496BE73EC49699A8B0"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\pill_4.png",
+    "Hash": "286E8B166DFCE5649317EE5D5855B5A22C7A7427395C1935FF57FEDC27BE5BAA"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\silhouette_trong.png",
+    "Hash": "AB5BF5CD06C50B954413D674F8C7000D647E12755FEB45F2F2F8D1514A015B8D"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\skill_1.png",
+    "Hash": "DA67418607001E3FDBA2B26D21852FEFDAFEB90778108578A499DA8811186449"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\skill_2.png",
+    "Hash": "3829D912F0E82ECBBD01778C308575DCF4FA81531F325DFB573C0B0AAAAA2FB3"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\skill_3.png",
+    "Hash": "B41DF71000727173AC8FD9786251E97A7E84873D64DD7F5C1BD01B7426FADE10"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\skill_4.png",
+    "Hash": "249C6BCC35086463D151AEB5481D5B31ABAEE7102AA215BFF414E40C368D3ACF"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\stage_ba_trieu.png",
+    "Hash": "2F5E6DE4E347C0C32079A6442C591C9B5125CC829CC4CCA3C68A4860FA71FAC8"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\stage_bui_thi_xuan.png",
+    "Hash": "F47E46F682741E8D033A9D84B62332E3A750BD2C5B1ED13626137FF3E7836345"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\stage_dinh_bo_linh.png",
+    "Hash": "7AF5E6FAB1F875DA5946A7FDBE62C8E06EF37CD7E3A39F6CD1A1643F330422DE"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\stage_duong_tam_kha.png",
+    "Hash": "0CF08BF731BF1F41AB7D2B5722997B5A4194F5F32BADDE4A3BCAB6DFBE4E4DD1"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\stage_ly_cong_uan.png",
+    "Hash": "A954BCD5C306D7C1D9D2940D3B581D4BA3EA44EA41BF86ABE8E0EFBA694459D9"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\stage_main_char.png",
+    "Hash": "74DF552EC2C3A0AEF81D3EBDD8F25BBB26F481CC94625DF1F97F957AE884C690"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\stage_nguyen_du.png",
+    "Hash": "6D8A171076AFD0B572DF4E584F8B0B72A1DF5B0AE44DD6372EF2B3CE299DF750"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\cropped\\stage_tran_nhan_tong.png",
+    "Hash": "255A6033802B6166389A4D425C8E5C6615A5E4456456CCFDFF6D9B16964F3020"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu\\background.png",
+    "Hash": "15A7140FA07DD523FF4EC9154F18391855DA00E010E3D9A8143F8CA77D1B755C"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu\\battlefield_ground.png",
+    "Hash": "1D3B8AEC1308AB4DF541DEEB7124E04560BDF7276ADA4FC40BA0B7C4972F0845"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu\\composite.png",
+    "Hash": "0D1191461E5C24D3FF443C601982364ECB931F2C124C8CD8E76B9C97B8E1DDBC"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu\\composited_layers_check.png",
+    "Hash": "A16565CF2FAB7BA7CEB7171092C89281FC0FC428E1035CC78EEB7490B0F0A1BF"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu\\environment_effects.png",
+    "Hash": "5C19CC6FF4D9C2801F91690E0EBC165A533E09FEEA6008BF95DBCBF7F4138427"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu\\foreground.png",
+    "Hash": "9D44A051A10882EF71DBA2ED3AB09F78EB6994E6239A46C219ED2DF895C04E39"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu\\midground.png",
+    "Hash": "73B2E367DB146955FF358CA0667DD54F3A23F2EE0146DE610CA49FCF54793554"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu_v3\\background.png",
+    "Hash": "1A3E9992B13ED12BABAC25438F434086F5698B464AA20D2E05860DECF6236D73"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu_v3\\battlefield_ground.png",
+    "Hash": "7C7D9AA91E554D1793A4346906F32B4D7E07598400F6F138A42315EF36F0F9AD"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu_v3\\composite.png",
+    "Hash": "20C2CEC640F1942E6D8A1EA07ECF56E2501D9EFCC4F74A4E70D443FD3A24F975"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu_v3\\composited_layers_check.png",
+    "Hash": "72F60967442A692DA15A668406C2E48F3275AD4C9DE870573961678525F9BF65"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu_v3\\environment_effects.png",
+    "Hash": "CC0F930BED5510AA7F48AED5EB98F0B18DB809EBBF472C1314059EE376ECF473"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu_v3\\foreground.png",
+    "Hash": "96B79B4097178605C6E48A6D2CFD8572413F67FA31CB9CAF10C3B4652C265B37"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu_v3\\midground.png",
+    "Hash": "B2E68B51512F7411A25A37D0837D49B26E49BEA87E4268B040913762F8D6EC0D"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\hoagioi\\ink_brush_ring.png",
+    "Hash": "F71A4B95D0A7896FEB020F67A2875EBBD15359C282331689B4B311E002C303E4"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\hoagioi\\prop_pavilion_bridge.png",
+    "Hash": "3645039AC8AAAAD55226CFEE9E9C8B8DE4D1A1324CDDA5A000222A99C03980EC"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\hoagioi\\prop_stone_lantern.png",
+    "Hash": "1A5D7E32B1A474783A8A8235B295CDA1D43634050F4D5EFD91FEA002B61D5D54"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\hoagioi\\tuong_the_than.png",
+    "Hash": "5FA2C4D798B377ABE8EA97DEFC5B6F8B9531F2AD4C1D92A7F29D9D6326394FB6"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\turnaround\\nguoi_1_16x9_chuan.png",
+    "Hash": "2289385DB366CF15A814139D814A9C22A45038EDCD9A0AE8A833F3AAB167B2F2"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\turnaround\\nguoi_1_mat_truoc.png",
+    "Hash": "5D56DBE092C305097232180DCA72174721A4E049D6BD6B7B26DE3EE2AD596A14"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\turnaround\\nguoi_2_mat_nghieng.png",
+    "Hash": "4027150DF4A0842EFB7DBB57860088DC6542228D20856AB9D3F3EC285CE9AA28"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\turnaround\\nguoi_3_16x9_chuan.png",
+    "Hash": "38249F97927A83835FBAD2076191784959C5B150D0CFDF0BBDD4997C8158F7DB"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\turnaround\\nguoi_3_mat_sau.png",
+    "Hash": "5D5EA7582584F7CF1870093A1E4B8A1B0DF5C1D2D00356353CCBAC584862C13B"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\turnaround\\nu_hoang_de_16x9_chuan.png",
+    "Hash": "0227CF48A54F7093F9A9AF5C50F8449E092004921A4AEBCAB277C7806688187C"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\turnaround\\thien_su_16x9_chuan.png",
+    "Hash": "AD147ABD43BC659C28A48CBF0608E0B4E381D26EB6A694D5AC90209F59C454CB"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\vfx\\vfx_pedestal_hoa.png",
+    "Hash": "EFB1B1B4041560E0981DA34CD479EEAA6B57F5ACB1FFEA70D43D08EF9F961670"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\vfx\\vfx_pedestal_kim.png",
+    "Hash": "CF279B9CF6CDB63606AA834B0555F4672A695165599F2CFD4D14DF33C9CA81A3"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\vfx\\vfx_pedestal_moc.png",
+    "Hash": "DE21E60EB1A6CA872D5E6497E8E8858B070617CC3F9A4CD49F376DD0FA4A6523"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\vfx\\vfx_pedestal_tho.png",
+    "Hash": "19D172BC517081EC7F6E30BA5E28EDC18320B6630E5D70B90A70C1CC312334DE"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\vfx\\vfx_pedestal_thuy.png",
+    "Hash": "A240FCDDD63C9215F76A872893C63400E6A020926B5F4E13DDDE94E240DC6C79"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\blender_scenes\\thach_kieu_yen_vu_v1.blend",
+    "Hash": "7372CA38EB9DDF0A5663052824E21FCCEB049F3D6A7508C5A60F0851D9B1B1B7"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\blender_scenes\\thach_kieu_yen_vu_v1.blend1",
+    "Hash": "875BABE5FE014A09DFEC374E39F7A906034E37190E5543B2F7EB945B8E3DC66C"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\blender_scenes\\thach_kieu_yen_vu_v3.blend",
+    "Hash": "A8B7C76CDF6CD58D891DE50F52EA273F654EFD3493D3598BDE1AF9477FF1D89D"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\blender_scenes\\thach_kieu_yen_vu_v3.blend1",
+    "Hash": "79C87C61235133EF861D78B6B8617B625927DE824533D75C56E6E1C1E04D62A8"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\.gitignore",
+    "Hash": "E1B943257D252C73670B740940BC312D8B928C68A91FDDCB0EA3FB6FC350A5E0"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\build.log",
+    "Hash": "3652C1F1258E8FF700F141F340CFA9E4AAB87BDAA20E93C66D119B9A3B67D813"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first_build.log",
+    "Hash": "60BA76E3060A2EE66B474DDB457A1BBEAF60A7663382686A1E1CB9267ADA7401"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first_review.log",
+    "Hash": "AEDA1D6A0C7C4AEAEFCD5A3C1BA8601395B0EB259FAFA3F5E0D23EA74937FE9D"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\inspect_scene.py",
+    "Hash": "642627D5FFF5E9A6158529A14BDE941B581EC35E650FA8C6149CBD16E6C43785"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\inspect_sprites.py",
+    "Hash": "081F2E9B8B906135AE00C457FC22683741E633AB3938C863B751E95B3D4B7A4C"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\manifest.json",
+    "Hash": "669C95C7D3900B8EA5E331B74582B9CBDD47D67EDB2D2D30A77F30E143C21F68"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\preservation_before.json",
+    "Hash": "DD5710CDB1A9020E9CA7FBD4BF99CBE3537E8D128771114816FAA5999C5CE67A"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\thach_kieu_yen_vu_v3_handpainted.blend",
+    "Hash": "9C52E709C43CC2768C9C56B5671534AD7D516F9F511C36AE1AC334806F11763C"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\ABC_comparison.png",
+    "Hash": "242156FEB4086626FF91DAB911F1509D61B7FDFC5305C2C678833D320497D181"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\character_first_B.blend",
+    "Hash": "37E62100A20361F4C2C6E8C0E3DBE821C6616998E1D034AEF13E22E94EA36BBB"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\character_first_B.blend1",
+    "Hash": "4EAA1D6407C736A9D4B690C7985C3C472AAF72F5442E8EF6491B5BBAB61F9637"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\characters_lighting_only.png",
+    "Hash": "1F9FE64FF95E197905FE27C2C65EF14EC53DE3955D5A8916D709CCDD344C9481"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\comparison_manifest.json",
+    "Hash": "83D1E612FB22287B38EDF99C6CAC1A228CCFFE3F9CCA7D3D0F3C4A4DDDFE8647"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\contact_shadows_only.png",
+    "Hash": "650C60366C345F01F8748459E075D7CC920CB720E5DF526484418C98FDD7B5F4"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\README.md",
+    "Hash": "97A2EDB78CCDDA9593A551F209A7CEEDD3FC604BD7AA7C5700DEC6E610438AFC"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\V2_vs_V3_B.png",
+    "Hash": "526FF048D1E00A31AE353A68380B97267B3A9EEFE89A2542560CC23359A7BC05"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\verification_report.json",
+    "Hash": "F3AE3D14CA63FE9D617F7ABE6B2A77628E17F7DDB7D9FF7E2EA22BD0EC68D1A3"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\A_soft\\background.png",
+    "Hash": "A3A4781E80158F1302B1015B348B363FA744DFBBE3B09B70AF861D38D0E1E95D"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\A_soft\\battlefield_ground.png",
+    "Hash": "2B950DE39BD6C2549F842539EEF820E83537814E764F97362F5AD3E2EAB102F3"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\A_soft\\composite.png",
+    "Hash": "AEFFF113709EDBD3E256D91E527209D3EC76B176AD331414038ADCB21C048D21"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\A_soft\\environment_effects.png",
+    "Hash": "1283EA48BD091BD27EE534A2D1A6599FE9F1D9954489AB46DF43A3DDEA5B171A"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\A_soft\\foreground.png",
+    "Hash": "5EB0FE60A6BE659556847BC12DD568D7B10A7EFC0C2425C3BCCA9D68EE919DB8"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\A_soft\\midground.png",
+    "Hash": "6D0F06EB2F2AD209FF563235334D01C25801FCD4B35CA4842A8FE322F3871E6D"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\A_soft\\preview_with_characters.png",
+    "Hash": "ED09CC941D54AA1C1DF97E5084FC8D86037EC96C247B62DAF40ED1A4F2425EAC"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\B_balanced\\background.png",
+    "Hash": "7EBFE03A7E5EAAEE8B8BB9EBA07B5C4C00682FE994AE99CCEA7D39261CEBA854"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\B_balanced\\battlefield_ground.png",
+    "Hash": "2166F10AAEFE8220803C3D88673A7AA47A1B2DD79BF3B84900D263409576AA76"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\B_balanced\\composite.png",
+    "Hash": "7EA9E62B03D334B57823D9CCC51BAAD821F3EBB68E1D9552A075570AC2771BA9"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\B_balanced\\environment_effects.png",
+    "Hash": "1402A879C7146A76EE8A73AEFFA6A80B2206A6359E6A4872E6AC3034EC91A7D6"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\B_balanced\\foreground.png",
+    "Hash": "6AC6FD9AA355C37AF20A404439D57FFFA097AECE234CB8A79DD9DF1D7CABE5E4"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\B_balanced\\midground.png",
+    "Hash": "7EDF37A2132A85598F575DEF8BF5A113288CCB3D9FBD59B5056B30A08A271A3B"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\B_balanced\\preview_with_characters.png",
+    "Hash": "CA04F1606F21F9F359972D739402D7008FED40FB508D360515D3B4B6A749834C"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\C_character_focus\\background.png",
+    "Hash": "9839BBE4C4243ACAFE0044C9EF79B044705A85891E29688AD9534BB59C5ACB22"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\C_character_focus\\battlefield_ground.png",
+    "Hash": "1407D9822D6C981107774608EF58F77415CCADA3706CFA413E99B9B124D3B4C3"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\C_character_focus\\composite.png",
+    "Hash": "F7E4C33B9B408A2B7A00FB4981920731856FC54969C53AF333A6BDA17E82E3E9"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\C_character_focus\\environment_effects.png",
+    "Hash": "71A7FE4C1A27C31C7024E3512781A807B79EB80BDAE56F13A712F715A559ED81"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\C_character_focus\\foreground.png",
+    "Hash": "B4C589857B1D03C991354132CEE63DE6136E86BF30B1EEFFC19C07E8DC9037A2"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\C_character_focus\\midground.png",
+    "Hash": "65BB600D4638EC8C46A2B0694F64118AE4C3CD762BEB8DB0EDF780279328AF89"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\character_first\\C_character_focus\\preview_with_characters.png",
+    "Hash": "981ABFFBDA05473FC713E789ACCA18334379624F29795BF18A6BF8DF15AE7959"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\renders\\background.png",
+    "Hash": "8556B26B86FD93C94C3F548D9AC8DD75B845EF9CAA9FCD206B1FD234C2A843CD"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\renders\\battlefield_ground.png",
+    "Hash": "14418FE286B527A0E926267C678CB46405B4F8E141076DA103ED77C7E91989C9"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\renders\\composite_blender.png",
+    "Hash": "E5F7F1E814C74A9458AADE6D9FF1075B995659320178D511022F489F4C7C77FE"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\renders\\composite.png",
+    "Hash": "E5F7F1E814C74A9458AADE6D9FF1075B995659320178D511022F489F4C7C77FE"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\renders\\environment_effects.png",
+    "Hash": "41E51D344C997C8CA04431C7896D073112762C87E59651FE13982F1951A7F84C"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\renders\\foreground.png",
+    "Hash": "B362186D35C8B143127CCCBF4A20094911531F34761A3BFE39457B1B090E798A"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\renders\\midground.png",
+    "Hash": "23834D09C4550D3250EE040D6624F8FE40E51500C8007B7316E85C1BEA4C008F"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\review\\characters_only.png",
+    "Hash": "3D323E817885814F6A95E0E487ADB8E2AD30FFB2EDF2E59EBBB07B4229359FFD"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\review\\preview_with_characters_blender.png",
+    "Hash": "831342FE7917031471F3073807F3FBB38E7143E9FADE62E4BFE91557D660B6F8"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\source\\background_paint.png",
+    "Hash": "7947C3ADB81993902E167C21E187FBC2B49D27F2D12445B5080682E25E5B9CD8"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\source\\background_prompt.txt",
+    "Hash": "E9A3B1ED1A899BA8C876C772BA06CCCE993F9089CE90C3989FBF96AA877402A9"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\source\\foreground_paint.png",
+    "Hash": "6B5FC8862EE49C5A20608D4C18A18E2AFC6BA31343E84B05A73DFD001AD7A301"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\source\\foreground_prompt.txt",
+    "Hash": "D583D2602FB430E00C112C880A2CF1D3B318930384F3B42CEF363049914D1CEF"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\source\\master_prompt.txt",
+    "Hash": "AD44A8F2D3230E4D121175FEDCB6ED058BDAA2946552BFC7ACB1DC9C0AB985F0"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\source\\midground_paint.png",
+    "Hash": "019CED23CF99052249AA6E44AA7E89746874224ED8A08BC909E9CB40945E08CB"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\source\\midground_prompt.txt",
+    "Hash": "E8AF9E562DB0B68CA8BFC5AA3463CAA16D4387BE3BF452FBD92B95791C27CF1C"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\art_review\\thach_kieu_yen_vu_v3_handpainted\\source\\paint_master.png",
+    "Hash": "C4106926FF90ADB5FFDAC16622E988D6698428F70595B01EE4720DB679069331"
+  }
+]

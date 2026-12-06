@@ -1,0 +1,203 @@
+{
+  "title": "Thạch Kiều Yên Vũ — V3 Hand-painted 2.5D",
+  "status": "awaiting_user_approval",
+  "integrated_into_game": false,
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "origin": "top-left",
+    "x": "right",
+    "y": "down",
+    "alpha": "straight"
+  },
+  "camera": {
+    "lens_mm": 33.0,
+    "location": [
+      0.0,
+      -14.199999809265137,
+      4.550000190734863
+    ],
+    "rotation_euler": [
+      1.433730125427246,
+      -0.0,
+      0.0
+    ],
+    "sensor_width_mm": 36.0,
+    "same_as_previous_v3": true
+  },
+  "layer_order": [
+    "background.png",
+    "midground.png",
+    "battlefield_ground.png",
+    "[characters: preview only]",
+    "foreground.png",
+    "environment_effects.png"
+  ],
+  "characters": [
+    {
+      "name": "Nguyen_Du",
+      "source": "public\\assets\\cropped\\cutout_nguyen_du.png",
+      "foot_px": [
+        310,
+        735
+      ],
+      "height_px": 219,
+      "facing_left": false,
+      "bbox_px": [
+        256.8277130594727,
+        516,
+        363.1722869405273,
+        735
+      ]
+    },
+    {
+      "name": "Linh_Lung",
+      "source": "public\\assets\\combat\\battle_linh_lung.png",
+      "foot_px": [
+        570,
+        750
+      ],
+      "height_px": 234,
+      "facing_left": false,
+      "bbox_px": [
+        391.92734225621416,
+        516,
+        748.0726577437858,
+        750
+      ]
+    },
+    {
+      "name": "Trieu_Thi_Trinh",
+      "source": "public\\assets\\cropped\\cutout_ba_trieu.png",
+      "foot_px": [
+        500,
+        975
+      ],
+      "height_px": 265,
+      "facing_left": false,
+      "bbox_px": [
+        419.095406360424,
+        710,
+        580.904593639576,
+        975
+      ]
+    },
+    {
+      "name": "Tran_Nhan_Tong",
+      "source": "public\\assets\\cropped\\cutout_tran_nhan_tong.png",
+      "foot_px": [
+        290,
+        1002
+      ],
+      "height_px": 247,
+      "facing_left": false,
+      "bbox_px": [
+        220.17234965902045,
+        755,
+        359.8276503409795,
+        1002
+      ]
+    },
+    {
+      "name": "Tuong_The_Than",
+      "source": "public\\assets\\hoagioi\\tuong_the_than.png",
+      "foot_px": [
+        790,
+        885
+      ],
+      "height_px": 220,
+      "facing_left": false,
+      "bbox_px": [
+        704.4444444444445,
+        665,
+        875.5555555555555,
+        885
+      ]
+    },
+    {
+      "name": "Dinh_Bo_Linh",
+      "source": "public\\assets\\cropped\\cutout_dinh_bo_linh.png",
+      "foot_px": [
+        1120,
+        765
+      ],
+      "height_px": 235,
+      "facing_left": true,
+      "bbox_px": [
+        1051.8164910105393,
+        530,
+        1188.1835089894607,
+        765
+      ]
+    },
+    {
+      "name": "Mac_Huyen_Tu",
+      "source": "public\\assets\\combat\\battle_mac_huyen_tu.png",
+      "foot_px": [
+        1280,
+        970
+      ],
+      "height_px": 250,
+      "facing_left": true,
+      "bbox_px": [
+        1149.0685413005272,
+        720,
+        1410.9314586994728,
+        970
+      ]
+    },
+    {
+      "name": "Ly_Cong_Uan",
+      "source": "public\\assets\\combat\\battle_ly_cong_uan_side.png",
+      "foot_px": [
+        1510,
+        742
+      ],
+      "height_px": 226,
+      "facing_left": true,
+      "bbox_px": [
+        1449.8479087452472,
+        516,
+        1570.1520912547528,
+        742
+      ]
+    },
+    {
+      "name": "Thien_Su",
+      "source": "public\\assets\\combat\\battle_thien_su.png",
+      "foot_px": [
+        1590,
+        992
+      ],
+      "height_px": 248,
+      "facing_left": true,
+      "bbox_px": [
+        1520.7181208053692,
+        744,
+        1659.2818791946308,
+        992
+      ]
+    }
+  ],
+  "pipeline": "Fixed-camera 2.5D painting projection. Prior 1644-object Blender scene retained as editable perspective/architecture reference. New painting generated with built-in imagegen. Art direction approval prototype, not arbitrary-angle reconstructed 3D.",
+  "parallax": "Small screen-space offsets only; not validated for free camera movement.",
+  "effects": "Independent procedural mist and sparse painted-color leaves. Distant atmospheric haze is also baked into valley paint.",
+  "source_art_resolution": {
+    "paint_master.png": [
+      1672,
+      941
+    ],
+    "background_paint.png": [
+      1672,
+      941
+    ],
+    "midground_paint.png": [
+      1672,
+      941
+    ],
+    "foreground_paint.png": [
+      1672,
+      941
+    ]
+  }
+}

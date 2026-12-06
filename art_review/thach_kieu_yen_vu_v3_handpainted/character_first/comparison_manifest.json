@@ -1,0 +1,185 @@
+{
+  "status": "awaiting_user_approval",
+  "game_integration": false,
+  "variants": {
+    "A_soft": {
+      "label": "A · Dịu nhẹ",
+      "bg": [
+        0.78,
+        0.84,
+        0.1,
+        1.2
+      ],
+      "mid": [
+        0.86,
+        0.9,
+        0.045,
+        0.5
+      ],
+      "ground": [
+        0.88,
+        0.9,
+        0.045,
+        0.45
+      ],
+      "fg": [
+        0.83,
+        0.93,
+        0.025,
+        0.4
+      ]
+    },
+    "B_balanced": {
+      "label": "B · Trung bình",
+      "bg": [
+        0.5,
+        0.65,
+        0.24,
+        2.6
+      ],
+      "mid": [
+        0.66,
+        0.75,
+        0.13,
+        1.2
+      ],
+      "ground": [
+        0.74,
+        0.74,
+        0.09,
+        0.85
+      ],
+      "fg": [
+        0.73,
+        0.84,
+        0.05,
+        0.65
+      ]
+    },
+    "C_character_focus": {
+      "label": "C · Ưu tiên nhân vật mạnh",
+      "bg": [
+        0.32,
+        0.48,
+        0.36,
+        3.8
+      ],
+      "mid": [
+        0.46,
+        0.58,
+        0.23,
+        1.9
+      ],
+      "ground": [
+        0.6,
+        0.58,
+        0.15,
+        1.3
+      ],
+      "fg": [
+        0.63,
+        0.75,
+        0.08,
+        0.9
+      ]
+    }
+  },
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "camera": {
+    "lens_mm": 33.0,
+    "location": [
+      0.0,
+      -14.199999809265137,
+      4.550000190734863
+    ],
+    "rotation_euler": [
+      1.433730125427246,
+      -0.0,
+      0.0
+    ],
+    "sensor_width_mm": 36.0,
+    "same_as_previous_v3": true
+  },
+  "character_count": 9,
+  "sprite_source_files_and_designs": "unchanged",
+  "character_size_position_aspect_facing": "identical to preceding preview; verified transforms",
+  "character_light": "shared 32% mix of multiply tint RGB=(.98,.965,.94); no saturation change",
+  "contact_shadow_anchors": [
+    {
+      "name": "Nguyen_Du",
+      "visible_foot_px": [
+        287.42670554948467,
+        731.6431637032496
+      ],
+      "original_bbox_unchanged": true
+    },
+    {
+      "name": "Linh_Lung",
+      "visible_foot_px": [
+        573.9635435050802,
+        743.2887189292543
+      ],
+      "original_bbox_unchanged": true
+    },
+    {
+      "name": "Trieu_Thi_Trinh",
+      "visible_foot_px": [
+        501.15318669080744,
+        964.5123674911661
+      ],
+      "original_bbox_unchanged": true
+    },
+    {
+      "name": "Tran_Nhan_Tong",
+      "visible_foot_px": [
+        272.47598037394,
+        993.4246745195288
+      ],
+      "original_bbox_unchanged": true
+    },
+    {
+      "name": "Tuong_The_Than",
+      "visible_foot_px": [
+        789.5872593718339,
+        872.7777777777778
+      ],
+      "original_bbox_unchanged": true
+    },
+    {
+      "name": "Dinh_Bo_Linh",
+      "visible_foot_px": [
+        1139.8959390498358,
+        758.2982021078735
+      ],
+      "original_bbox_unchanged": true
+    },
+    {
+      "name": "Mac_Huyen_Tu",
+      "visible_foot_px": [
+        1260.942801842471,
+        964.2882249560632
+      ],
+      "original_bbox_unchanged": true
+    },
+    {
+      "name": "Ly_Cong_Uan",
+      "visible_foot_px": [
+        1517.5842970717495,
+        736.4144486692015
+      ],
+      "original_bbox_unchanged": true
+    },
+    {
+      "name": "Thien_Su",
+      "visible_foot_px": [
+        1593.6475328480954,
+        986.5906040268457
+      ],
+      "original_bbox_unchanged": true
+    }
+  ],
+  "notes": "Distant haze within background paint remains baked; separate live mist layer is included. No automatic perception claim: visual preference requires user review."
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu\\background.png",
+    "Hash": "15A7140FA07DD523FF4EC9154F18391855DA00E010E3D9A8143F8CA77D1B755C"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu\\battlefield_ground.png",
+    "Hash": "1D3B8AEC1308AB4DF541DEEB7124E04560BDF7276ADA4FC40BA0B7C4972F0845"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu\\composite.png",
+    "Hash": "0D1191461E5C24D3FF443C601982364ECB931F2C124C8CD8E76B9C97B8E1DDBC"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu\\composited_layers_check.png",
+    "Hash": "A16565CF2FAB7BA7CEB7171092C89281FC0FC428E1035CC78EEB7490B0F0A1BF"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu\\environment_effects.png",
+    "Hash": "5C19CC6FF4D9C2801F91690E0EBC165A533E09FEEA6008BF95DBCBF7F4138427"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu\\foreground.png",
+    "Hash": "9D44A051A10882EF71DBA2ED3AB09F78EB6994E6239A46C219ED2DF895C04E39"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu\\midground.png",
+    "Hash": "73B2E367DB146955FF358CA0667DD54F3A23F2EE0146DE610CA49FCF54793554"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu_v3\\background.png",
+    "Hash": "1A3E9992B13ED12BABAC25438F434086F5698B464AA20D2E05860DECF6236D73"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu_v3\\battlefield_ground.png",
+    "Hash": "7C7D9AA91E554D1793A4346906F32B4D7E07598400F6F138A42315EF36F0F9AD"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu_v3\\composite.png",
+    "Hash": "20C2CEC640F1942E6D8A1EA07ECF56E2501D9EFCC4F74A4E70D443FD3A24F975"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu_v3\\composited_layers_check.png",
+    "Hash": "72F60967442A692DA15A668406C2E48F3275AD4C9DE870573961678525F9BF65"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu_v3\\environment_effects.png",
+    "Hash": "CC0F930BED5510AA7F48AED5EB98F0B18DB809EBBF472C1314059EE376ECF473"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu_v3\\foreground.png",
+    "Hash": "96B79B4097178605C6E48A6D2CFD8572413F67FA31CB9CAF10C3B4652C265B37"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\public\\assets\\environments\\thach_kieu_yen_vu_v3\\midground.png",
+    "Hash": "B2E68B51512F7411A25A37D0837D49B26E49BEA87E4268B040913762F8D6EC0D"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\blender_scenes\\thach_kieu_yen_vu_v1.blend",
+    "Hash": "7372CA38EB9DDF0A5663052824E21FCCEB049F3D6A7508C5A60F0851D9B1B1B7"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\blender_scenes\\thach_kieu_yen_vu_v1.blend1",
+    "Hash": "875BABE5FE014A09DFEC374E39F7A906034E37190E5543B2F7EB945B8E3DC66C"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\blender_scenes\\thach_kieu_yen_vu_v3.blend",
+    "Hash": "A8B7C76CDF6CD58D891DE50F52EA273F654EFD3493D3598BDE1AF9477FF1D89D"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\blender_scenes\\thach_kieu_yen_vu_v3.blend1",
+    "Hash": "79C87C61235133EF861D78B6B8617B625927DE824533D75C56E6E1C1E04D62A8"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\App.tsx",
+    "Hash": "F3BD601020A3A8BB085D3C03E5E12AB953643336E9A98CD4A4E413C8D8602379"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\index.css",
+    "Hash": "C1C6504A59619FECEA99C97B5164E728468BCEC095554310608F7C90DE2ACCCE"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\main.tsx",
+    "Hash": "25EF2A73D2726B89343FA06EF568C56A16FA707854EF6EB085F051E22590768F"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\BattleCharacterPuppet.tsx",
+    "Hash": "B9405BCDA6615C68DE49289E2EEA4F78C5C4121AEA9A8982AF0CDB55F83F4E31"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\CharacterDetailView.tsx",
+    "Hash": "08A903DB1B379764F4CD75AD325DA1EC49C60635547B0FC8C91CF0A2E073AAB0"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\CharacterSprite.tsx",
+    "Hash": "7EC062999457357BB7B4D083BD3A36A3BC68A479652DA2287320882931E2566C"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\DestinyCreationModal.tsx",
+    "Hash": "2B0E43832AED4E9452A8C1EF9FE36BF2BEC69E43F1CBE1F60A515CEAA803628C"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\ExplorationMapView.tsx",
+    "Hash": "6D3D1D15907BDBCFAA01FC0FB04E011D1D212421EBA39DE2E48D2A5C1FEDE33E"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\FictionalCreatorModal.tsx",
+    "Hash": "F79003F640BE5AB3E8EC9947A02AD47C1F4989110D020E8DD5363AFEBFA709EA"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\InkSkillVfxLayer.tsx",
+    "Hash": "230FE626944075A0A76850817A958B4C0455DD842F307B5129C22288FC72EF3F"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\OriginalArchiveDrawer.tsx",
+    "Hash": "0EFD1D1FD126C50E9645BDAD15BAAA9B8D6121CA4074ED996C08BE10A4C4D46B"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\RetainerCodexModal.tsx",
+    "Hash": "59403653CDBAB64F6FA9862B7630B6CA71F8C83C388C160AF3F5E22F17A22534"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\SemiManualCombatView.tsx",
+    "Hash": "0DADD1CABA8CBD37DC96560334BBA46D0FCF22D259AD453DAB0E8ECB0618A6C1"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\SkillIconBadge.tsx",
+    "Hash": "A9BDA0D79015C9CE05F40C000C516B7D4CD5D95B12005C9658740B06FEBD0CD8"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\SkillVfxLayer.tsx",
+    "Hash": "2E2548511F304047ADE8A64C49A901431818F79C8C4D009AECBCD3BAED6025DC"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\components\\SquadFormationView.tsx",
+    "Hash": "101DD0DFF8FC1622AA54BE93A38E314BF1E9F3ECE05641016AF7C1121F157F75"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\data\\geminiPrompts.ts",
+    "Hash": "BD5AE541CFBB6B6D02D0EF3CF99EEF84862A0089810CBAA830227A9DC43F0C21"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\data\\hoaHonLucFactions.ts",
+    "Hash": "D82D90F23C20DD0AFE0233C4DFEED39CB1CE29CE84E26D30CBDDC8086047402D"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\data\\mockData.ts",
+    "Hash": "0B8C54A6668E845633ACA26B9831AFB3451287F8FE743EAD4D1FB00CDBC68A88"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\data\\savedLayouts.json",
+    "Hash": "50216B550C4E2B58EF7FCF9BD9C0BAD07C683C579C0EFCB12D03E6DDE70D3FEF"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\types\\game.ts",
+    "Hash": "E2B27DC51704CF6E29DD177282504CB77C0BC6E34A568826159DC92693057FA6"
+  },
+  {
+    "Path": "D:\\CUNG ĐÌNH\\src\\utils\\soundManager.ts",
+    "Hash": "694015819148C76A828E6D53A8168F0364080205A2EEF4F40ADA66A7F3FD36C7"
+  }
+]

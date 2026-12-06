@@ -1,0 +1,1207 @@
+# HỌA HỒN LỤC (画魂录)
+## GAME DESIGN DOCUMENT – BẢN ĐẶC TẢ TỔNG THỂ
+**Phiên bản:** 1.0  
+**Định hướng:** 3D Hub Exploration + Turn-Based Auto/Manual Combat + Character Collection + Tower PvE + PvP Arena  
+**Phong cách:** Chinese Xianxia Fantasy – Stylized 3D – Traditional Chinese Ink Painting  
+**Đối tượng triển khai:** Solo Developer  
+**Mục tiêu:** Xây dựng một game có thể phát triển từng module, tái sử dụng tài nguyên và mở rộng nội dung lâu dài.
+
+---
+
+# PHẦN 1. TỔNG QUAN DỰ ÁN
+
+## 1.1. Giới thiệu game
+
+Họa Hồn Lục là game nhập vai chiến thuật sưu tầm nhân vật, lấy cảm hứng từ thế giới thần thoại tiên hiệp phương Đông và nghệ thuật tranh thủy mặc Trung Hoa.
+
+Người chơi vào vai một học sĩ trẻ thuộc một học viện cổ xưa, nơi nghiên cứu thư pháp, hội họa và các loại linh thuật được lưu truyền qua nhiều thế hệ.
+
+Trong thế giới này, những bức tranh thư pháp không đơn thuần là tác phẩm nghệ thuật. Mỗi bức tranh chứa đựng một thế giới, một vùng đất và những sinh linh có linh hồn riêng.
+
+Một thế lực tà khí bí ẩn xuất hiện, hút cạn màu sắc và làm tha hóa những linh hồn bên trong các bức tranh. Tà khí tạo ra những sinh vật kỳ dị, khống chế con người và biến cả những tùy tùng mạnh mẽ thành kẻ thù.
+
+Người chơi sẽ:
+
+- Khám phá không gian học viện và các khu vực chức năng.
+- Chiêu mộ những tùy tùng có năng lực khác nhau.
+- Xây dựng đội hình chiến đấu.
+- Đối đầu với Tà Linh, Tà Nhân, Tùy Tùng Bị Tha Hóa và Boss.
+- Leo Tháp Vạn Quyển để vượt qua những thử thách ngày càng khó.
+- Tham gia Võ Đài, sự kiện và các hoạt động cạnh tranh.
+- Thu thập tài nguyên, nâng cấp và phát triển bộ sưu tập nhân vật.
+
+**Định hướng quan trọng:** Không xây dựng Story Mode theo kiểu nhiều chương truyện, cutscene và bản đồ tuyến tính. Cốt truyện nền chỉ đóng vai trò giải thích thế giới, nhân vật và các hoạt động trong game. Trọng tâm sản phẩm là chiến đấu, sưu tầm, nâng cấp và khám phá.
+
+## 1.2. Thể loại
+
+- RPG chiến thuật.
+- Turn-Based Combat.
+- Auto Battle kết hợp điều khiển kỹ năng thủ công.
+- Character Collection / Gacha.
+- Tower Climbing.
+- PvP Asynchronous Arena.
+- 3D Hub Exploration.
+
+## 1.3. Định hướng trải nghiệm
+
+Game cần tạo ra bốn cảm giác chính:
+
+1. **Khám phá:** Người chơi được tự do di chuyển trong một không gian học viện cổ trang 3D.
+2. **Sưu tầm:** Có nhiều nhân vật đẹp, cá tính, thuộc các hệ và vai trò khác nhau.
+3. **Chiến thuật:** Đội hình, vị trí đứng, kỹ năng và sự phối hợp giữa các nhân vật ảnh hưởng đến kết quả trận đấu.
+4. **Phát triển:** Người chơi liên tục nâng cấp nhân vật, vượt thử thách và mở khóa nội dung mới.
+
+---
+
+# PHẦN 2. THẾ GIỚI VÀ PHONG CÁCH NGHỆ THUẬT
+
+## 2.1. Thế giới chính
+
+Tên thế giới: **Vạn Quyển Sơn Hà (万卷山河)**.
+
+Đây là thế giới được hình thành từ những bức tranh cổ. Mỗi bức tranh đại diện cho một vùng đất với địa hình, sinh linh, văn hóa và hệ sinh thái riêng.
+
+Các bức tranh chứa đựng những nguồn linh lực và màu sắc đặc biệt. Khi tà khí xâm nhập, màu sắc bị hút cạn, cảnh vật biến đổi và các sinh linh trở nên nguy hiểm.
+
+## 2.2. Các vùng đất dự kiến
+
+| Khu vực | Đặc điểm |
+|---|---|
+| Thạch Tinh Cốc | Núi tinh thạch, hồ mực vĩnh cửu, địa hình đá cổ |
+| Thiên Tượng Lâm | Rừng tượng đá, những công trình điêu khắc cổ |
+| Vân Tằm Cốc | Đảo lơ lửng, tơ bạc và những vùng đất trên mây |
+| Bách Hoa Nguyên | Thung lũng hoa, linh thực và sinh vật thực vật |
+
+Đây là danh mục bối cảnh có thể dùng để phát triển nội dung, sự kiện và các thử thách. Không bắt buộc phải dựng toàn bộ ngay trong phiên bản đầu tiên.
+
+## 2.3. Phong cách đồ họa
+
+**Phong cách tổng thể:**
+
+- 3D Stylized.
+- Chinese Xianxia Fantasy.
+- Cổ trang phương Đông.
+- Tranh thủy mặc kết hợp môi trường 3D.
+- Màu sắc sáng, có chiều sâu, không quá tối.
+- Kiến trúc cổ trang được cách điệu, không cần mô phỏng lịch sử tuyệt đối.
+
+**Không gian Hub:**
+
+- Có kiến trúc học viện cổ trang.
+- Sân trung tâm rộng.
+- Tháp hoặc công trình trung tâm nổi bật.
+- Các khu chức năng được bố trí xung quanh.
+- Có cây cổ thụ, hồ nước, cầu đá, hành lang, đèn lồng và vườn cảnh.
+- Không gian cần có chiều sâu và cảm giác là một học viện thực sự đang hoạt động.
+
+**Nhân vật:**
+
+- Chibi/Stylized 3D cho nhân vật chính di chuyển trong Hub.
+- Tùy tùng có thể sử dụng mô hình 3D hoặc minh họa 2D tùy hệ thống hiển thị.
+- Các nhân vật chiến đấu phải có nhận diện rõ ràng, trang phục và vũ khí riêng.
+- Tránh phong cách quá trẻ con hoặc quá đơn giản.
+
+---
+
+# PHẦN 3. CẤU TRÚC GAME VÀ KHÔNG GIAN HUB
+
+## 3.1. Tổng quan Hub
+
+Hub là khu vực trung tâm, nơi người chơi thực hiện hầu hết hoạt động chính.
+
+Người chơi điều khiển nhân vật chính di chuyển tự do trong không gian 3D bằng:
+
+- Joystick ảo nếu chơi trên thiết bị cảm ứng.
+- WASD hoặc phím điều hướng nếu chơi trên PC.
+- Chuột để điều khiển camera hoặc tương tác theo thiết kế.
+
+Người chơi có thể đi tới các công trình, khu vực phát sáng hoặc NPC để mở tính năng.
+
+## 3.2. Sơ đồ bố trí Hub
+
+Hub bao gồm một công trình trung tâm và bốn khu chức năng.
+
+### A. Công trình trung tâm – Tháp Vạn Quyển
+
+Chức năng:
+- Truy cập Tháp Vạn Quyển.
+- Leo tầng PvE.
+- Đánh Boss.
+- Xem tiến trình leo tháp.
+- Nhận phần thưởng theo mốc.
+
+Đây là công trình quan trọng nhất và cần có vị trí dễ nhận biết từ sân trung tâm.
+
+### B. Góc 1 – Đài Luận Họa
+
+Chức năng:
+- Võ Đài PvP.
+- Đấu với đội hình người chơi khác.
+- Lưu đội hình phòng thủ.
+- Xem bảng xếp hạng.
+- Đấu giao hữu.
+
+### C. Góc 2 – Tế Đàn Khai Bút
+
+Chức năng:
+- Chiêu mộ tùy tùng.
+- Gacha x1 và x10.
+- Banner thường.
+- Banner giới hạn.
+- Hiệu ứng triệu hồi bằng bút thần và thẻ bài.
+
+### D. Góc 3 – Trà Quán Giao Hảo
+
+Chức năng:
+- Danh sách bạn bè.
+- Tìm kiếm bạn bè.
+- Tặng điểm tình bạn.
+- Nhận quà.
+- Thách đấu giao hữu.
+
+### E. Góc 4 – Xưởng Chế Tác Tứ Nghệ
+
+Chức năng:
+- Nâng cấp tùy tùng.
+- Đột phá sao.
+- Nâng cấp kỹ năng.
+- Chế tác vật phẩm.
+- Nâng cấp trang bị nếu hệ thống trang bị được triển khai.
+- Chế tạo và nâng cấp Tượng Thế Thân.
+
+## 3.3. Điều hướng nhanh
+
+Dù người chơi có thể tự di chuyển, cần có bốn nút icon nhỏ trên giao diện để dịch chuyển nhanh đến các khu chức năng.
+
+Không nên bắt người chơi chạy bộ qua lại quá nhiều lần để thực hiện các hoạt động lặp lại.
+
+## 3.4. Yêu cầu kỹ thuật Hub
+
+- Một scene 3D trung tâm.
+- Nhân vật chính có idle, walk, run và interaction.
+- Camera theo sau nhân vật.
+- Hệ thống collider và vùng tương tác.
+- NPC hoặc điểm tương tác.
+- UI mở theo từng khu chức năng.
+- Lưu vị trí hoặc trạng thái cần thiết nếu có nhu cầu.
+
+---
+
+# PHẦN 4. HỆ THỐNG NHÂN VẬT VÀ TÙY TÙNG
+
+## 4.1. Nhân vật chính
+
+Người chơi vào vai một học sĩ thuộc học viện.
+
+Nhân vật chính là đại diện cho người chơi trong Hub, có thể tương tác với các khu chức năng.
+
+Nhân vật chính có thể được phát triển thành nhân vật tham gia chiến đấu, nhưng cần tách biệt dữ liệu nhân vật điều khiển trong Hub với hệ thống đội hình chiến đấu để dễ mở rộng.
+
+## 4.2. Hệ thống tùy tùng
+
+Tùy tùng là hệ thống sưu tầm nhân vật quan trọng nhất.
+
+Mỗi tùy tùng cần có:
+
+- ID riêng.
+- Tên.
+- Hình ảnh đại diện.
+- Mô hình hoặc hình ảnh chiến đấu.
+- Hệ thuộc tính.
+- Độ hiếm.
+- Vai trò.
+- Chỉ số cơ bản.
+- Cấp độ.
+- Sao/đột phá.
+- Kỹ năng chung.
+- Hai kỹ năng riêng.
+- Mô tả nhân vật.
+- Mô tả kỹ năng.
+- Hoạt ảnh chiến đấu.
+- Trạng thái bình thường và trạng thái tha hóa nếu có.
+
+## 4.3. Hệ thống độ hiếm
+
+Đề xuất sử dụng các cấp độ:
+
+- N.
+- R.
+- SR.
+- SSR.
+
+Có thể mở rộng cấp độ hoặc biến thể giới hạn trong tương lai.
+
+Độ hiếm ảnh hưởng đến:
+- Tỷ lệ chiêu mộ.
+- Tiềm năng phát triển.
+- Mức độ phức tạp của kỹ năng.
+- Giá trị sưu tầm.
+
+Không nên để độ hiếm là yếu tố duy nhất quyết định sức mạnh. Cần duy trì khả năng phối hợp đội hình và khắc chế hệ.
+
+## 4.4. Bốn hệ tùy tùng
+
+### Hệ 1 – Mài Sắc
+
+Phong cách:
+- Kiếm khí.
+- Bút khí.
+- Đường nét sắc bén.
+- Sát thương chính xác.
+
+Vai trò phù hợp:
+- Sát thương đơn mục tiêu.
+- Ám kích.
+- Kết liễu.
+
+### Hệ 2 – Điêu Khắc
+
+Phong cách:
+- Tượng đá.
+- Tượng gỗ.
+- Tượng ngọc.
+- Hình thể và cấu trúc.
+
+Vai trò phù hợp:
+- Đỡ đòn.
+- Triệu hồi tượng.
+- Phản kích.
+- Phân thân.
+
+Kỹ năng nhận diện: Tượng Thế Thân và Tượng Nổ.
+
+### Hệ 3 – Tơ Tằm
+
+Phong cách:
+- Tơ bạc.
+- Chỉ vàng.
+- Dây liên kết.
+- Mạng lưới.
+
+Vai trò phù hợp:
+- Khống chế.
+- Liên kết mục tiêu.
+- Chia sẻ sát thương.
+- Hỗ trợ đồng đội.
+
+Kỹ năng nhận diện: Nối Chỉ.
+
+### Hệ 4 – Thảo Mộc
+
+Phong cách:
+- Hoa.
+- Cây cỏ.
+- Linh thực.
+- Cánh hoa và hương khí.
+
+Vai trò phù hợp:
+- Hồi phục.
+- Gây độc.
+- Sát thương diện rộng.
+- Hỗ trợ.
+
+Kỹ năng nhận diện: Thảm Hoa.
+
+### Lưu ý
+
+Bốn hệ là nền tảng nhận diện và phân loại. Không nên giới hạn cứng một hệ chỉ có một vai trò. Một tùy tùng thuộc Thảo Mộc vẫn có thể là sát thương chính, còn một tùy tùng Điêu Khắc có thể vừa đỡ đòn vừa gây sát thương.
+
+## 4.5. Vai trò chiến đấu
+
+- Tank: Đỡ đòn.
+- DPS: Sát thương chính.
+- Assassin: Ám sát.
+- Support: Hỗ trợ.
+- Control: Khống chế.
+
+Một nhân vật có thể kết hợp nhiều vai trò.
+
+## 4.6. Quản lý tùy tùng
+
+Giao diện quản lý cần hỗ trợ:
+
+- Danh sách nhân vật.
+- Lọc theo hệ.
+- Lọc theo độ hiếm.
+- Lọc theo vai trò.
+- Sắp xếp theo cấp độ.
+- Xem chi tiết.
+- Nâng cấp.
+- Đột phá sao.
+- Xem kỹ năng.
+- Xem mô tả.
+- Xem ngoại hình và hoạt ảnh.
+
+---
+
+# PHẦN 5. HỆ THỐNG ĐỐI THỦ
+
+## 5.1. Triết lý thiết kế
+
+Đối thủ không chỉ là những con quái vật vô danh.
+
+Game cần có những nhân vật đối địch đẹp, có kỹ năng riêng, có danh tính và có khả năng trở thành tùy tùng của người chơi.
+
+Người chơi cần có cơ hội nhìn thấy sức mạnh của một nhân vật trước khi sở hữu họ.
+
+Hệ thống đối thủ được chia thành ba nhóm chính và một nhóm Boss.
+
+## 5.2. Nhóm 1 – Tà Linh
+
+Tà Linh được hình thành từ tà khí và màu sắc bị hút khỏi tranh.
+
+Đặc điểm:
+- Ngoại hình kỳ dị.
+- Có thể là sinh vật mực, tượng, cây cỏ hoặc linh thể.
+- Xuất hiện nhiều trong các thử thách ban đầu.
+- Có nhiều cấp độ và biến thể.
+
+Ví dụ:
+- Mặc Ảnh.
+- Hắc Mộc Linh.
+- Tàn Hồn.
+- Thạch Quỷ.
+- Mặc Nha.
+
+Vai trò:
+- Tạo số lượng đối thủ.
+- Làm quen với chiến đấu.
+- Cung cấp tài nguyên cơ bản.
+- Tạo thử thách về sát thương và phòng thủ.
+
+## 5.3. Nhóm 2 – Tà Nhân
+
+Tà Nhân từng là con người, học sĩ, tu sĩ hoặc nghệ nhân.
+
+Đặc điểm:
+- Có thân phận trước khi bị tha hóa.
+- Có vũ khí và phong cách chiến đấu riêng.
+- Có thể sử dụng kỹ năng nghề nghiệp.
+- Có thể là đối thủ tinh anh hoặc thủ lĩnh.
+
+Ví dụ:
+- Hắc Bút Thư Sinh.
+- Huyết Y Kiếm Khách.
+- Vô Diện Đạo Nhân.
+- Tơ Độc Nương.
+- Mộc Tượng Sư.
+
+## 5.4. Nhóm 3 – Tùy Tùng Bị Tha Hóa
+
+Đây là nhóm đối thủ đặc biệt và có giá trị sưu tầm cao.
+
+Một tùy tùng có thể xuất hiện ở hai trạng thái:
+
+- Bình thường: Phiên bản người chơi có thể sở hữu.
+- Tha hóa: Phiên bản đối địch bị tà khí chiếm hữu.
+
+Yêu cầu:
+- Giữ nhận diện khuôn mặt.
+- Giữ kiểu tóc và đặc điểm chính.
+- Giữ thiết kế trang phục cốt lõi.
+- Có thể thay đổi màu sắc và họa tiết.
+- Kỹ năng có thể chuyển sang phiên bản tà hóa.
+- Có hoạt ảnh và hiệu ứng đặc biệt.
+
+Không tạo lại một nhân vật hoàn toàn khác khi chuyển trạng thái.
+
+## 5.5. Nhóm 4 – Boss
+
+Ba nhóm Boss:
+
+1. Boss Tà Linh.
+2. Boss Tà Nhân.
+3. Boss Tùy Tùng Bị Tha Hóa.
+
+Boss cần có:
+- Lượng máu lớn.
+- Bộ kỹ năng riêng.
+- Cơ chế đặc biệt.
+- Giai đoạn chiến đấu.
+- Hoạt ảnh riêng.
+- Phần thưởng riêng.
+
+## 5.6. Cơ chế từ đối thủ trở thành tùy tùng
+
+Chu trình đề xuất:
+
+1. Nhân vật xuất hiện với tư cách đối thủ.
+2. Người chơi quan sát kỹ năng và sức mạnh.
+3. Người chơi đánh bại hoặc hoàn thành điều kiện thử thách.
+4. Nhận vật phẩm, mảnh linh hồn hoặc ấn ký.
+5. Tịnh hóa nếu cần.
+6. Mở khóa khả năng chiêu mộ.
+
+Không phải mọi đối thủ đều có thể chiêu mộ.
+
+Phân loại:
+- Đối thủ thông thường: Không thể chiêu mộ.
+- Tà Nhân đặc biệt: Có thể mở khóa thông qua điều kiện.
+- Tùy Tùng Bị Tha Hóa: Có thể xuất hiện trong Gacha hoặc cơ chế chiêu mộ riêng.
+- Boss độc quyền: Có thể chỉ xuất hiện làm Boss.
+
+## 5.7. AI đối thủ
+
+AI phiên bản đầu tiên sử dụng quy tắc đơn giản:
+
+- Tank ưu tiên bảo vệ.
+- Support ưu tiên hồi máu.
+- DPS ưu tiên mục tiêu phù hợp.
+- Control ưu tiên nhân vật nguy hiểm.
+- Assassin ưu tiên hàng sau.
+- Boss sử dụng kỹ năng theo điều kiện hoặc chu kỳ.
+
+Không cần phát triển AI phức tạp ngay từ đầu.
+
+---
+
+# PHẦN 6. HỆ THỐNG CHIẾN ĐẤU
+
+## 6.1. Định hướng
+
+Chiến đấu theo lượt, có thể tự động hoặc cho phép người chơi lựa chọn kỹ năng.
+
+Người chơi cần cảm nhận được:
+- Vị trí đội hình.
+- Sự khác biệt giữa hàng trước và hàng sau.
+- Sức mạnh kỹ năng.
+- Hiệu ứng thuộc tính.
+- Sự phối hợp giữa các tùy tùng.
+
+## 6.2. Đội hình
+
+Đội hình chiến đấu sử dụng bố cục sáu vị trí:
+
+- Hàng trước: 2 vị trí.
+- Hàng sau: 4 vị trí.
+
+Đây là bố cục chiến trường đã được lựa chọn theo hướng tham khảo cách trình bày trận chiến của Cung Đình Kế.
+
+Sơ đồ logic:
+
+| Hàng | Vị trí |
+|---|---|
+| Hàng trước | F1, F2 |
+| Hàng sau | B1, B2, B3, B4 |
+
+Sáu vị trí là các điểm bố trí trên chiến trường. Số lượng nhân vật thực sự được phép tham chiến, việc có ô dành riêng cho Tượng Thế Thân và vai trò của nhân vật chính sẽ được cấu hình độc lập. Không nên hard-code số lượng nhân vật vào hệ thống vị trí.
+
+## 6.3. Quy tắc vị trí
+
+- Tank thường ưu tiên hàng trước.
+- DPS và Support thường bố trí hàng sau.
+- Assassin có thể có cơ chế tiếp cận hàng sau.
+- Một số kỹ năng tấn công hàng trước.
+- Một số kỹ năng có thể xuyên hàng hoặc đánh toàn đội.
+- Vị trí ảnh hưởng đến khả năng bị chọn làm mục tiêu.
+
+## 6.4. Góc camera
+
+Camera chiến đấu phải cố định.
+
+Đặc điểm:
+- Góc nhìn cao từ phía sau đội người chơi.
+- Không nhìn ngang tầm mắt.
+- Không nhìn thẳng từ trên xuống 90 độ.
+- Góc nhìn đủ cao để thấy rõ cả hai đội.
+- Người chơi ở tiền cảnh.
+- Đối thủ ở hậu cảnh.
+- Hai đội nhìn về phía nhau.
+- Camera không xoay tùy tiện trong trận.
+
+Góc nhìn cần tham khảo bố cục trận chiến của Cung Đình Kế, nhưng không sao chép hình ảnh, tài nguyên hoặc thiết kế độc quyền của trò chơi đó.
+
+## 6.5. Môi trường chiến đấu
+
+Sàn đấu là một chiến trường có địa hình thực sự.
+
+Yêu cầu:
+- Mặt sàn đá rộng.
+- Có chiều sâu và phối cảnh.
+- Nhân vật có điểm tiếp xúc rõ với mặt đất.
+- Có bóng đổ dưới chân.
+- Không để nhân vật trông như đang bay.
+- Hậu cảnh có núi non, sương và cảnh quan.
+- Khu vực trung tâm phải đủ thoáng cho hoạt ảnh chiến đấu.
+- Không để công trình hoặc vật thể lớn che nhân vật.
+
+Phong cách:
+- Tiên hiệp.
+- Thủy mặc.
+- Màu sắc sáng và dịu.
+- Môi trường không lấn át nhân vật.
+
+## 6.6. Quy chuẩn hình ảnh nhân vật trong trận
+
+Mỗi nhân vật cần có hai góc nhìn:
+
+- Góc trước 3/4: Dùng cho phe đối thủ.
+- Góc sau 3/4: Dùng cho phe người chơi.
+
+Cả hai phải cùng tỷ lệ, dáng đứng và nhận diện nhân vật.
+
+Góc camera nhân vật cần phù hợp với góc nhìn tổng thể của sân đấu, không phải góc nhìn ngang như ảnh chân dung.
+
+## 6.7. Các trạng thái hoạt ảnh
+
+Mỗi nhân vật cần có tối thiểu:
+
+- Idle.
+- Basic Attack.
+- Skill 1.
+- Skill 2.
+- Hit Reaction.
+- Defeat.
+- Victory.
+
+Hoạt ảnh phải giữ đúng hướng nhìn của nhân vật theo phe.
+
+Đặc biệt:
+- Nhân vật phe người chơi không được tự ý quay mặt ra trước.
+- Nhân vật phe đối thủ không được tự ý quay lưng.
+- Chân phải giữ tiếp xúc với mặt đất.
+- Kết thúc hoạt ảnh phải trở về tư thế Idle.
+
+## 6.8. Chế độ chiến đấu
+
+**Auto Battle:**
+- Nhân vật tự động chọn mục tiêu.
+- Tự động sử dụng kỹ năng theo điều kiện.
+- Người chơi có thể theo dõi trận đấu.
+
+**Manual Skill:**
+- Người chơi chọn kỹ năng.
+- Chọn mục tiêu nếu kỹ năng yêu cầu.
+- Có thể tạo cơ chế ưu tiên kỹ năng hoặc thời điểm sử dụng.
+
+Nên triển khai Auto trước, sau đó bổ sung Manual.
+
+---
+
+# PHẦN 7. THÁP VẠN QUYỂN – PVE
+
+## 7.1. Tổng quan
+
+Tháp Vạn Quyển là chế độ PvE chính, thay thế cho Story Mode.
+
+Người chơi vượt qua các tầng thử thách liên tiếp.
+
+Mỗi tầng có:
+- Đội hình đối thủ.
+- Mức độ khó.
+- Điều kiện chiến đấu.
+- Phần thưởng.
+
+## 7.2. Cấu trúc tầng
+
+Đề xuất ban đầu:
+- 50–100 tầng.
+- Có thể mở rộng thành vô tận.
+- Mỗi 5 tầng có một Boss trấn tầng.
+- Độ khó tăng theo tiến trình.
+- Có các mốc thưởng.
+
+## 7.3. Tái sử dụng bản đồ
+
+Sử dụng chung một scene chiến đấu.
+
+Thay đổi:
+- Đội hình địch.
+- Boss.
+- Chỉ số.
+- Ánh sáng.
+- Màu trời.
+- Hiệu ứng môi trường.
+- VFX.
+
+Ví dụ:
+- Tầng thường: Ánh sáng trung tính.
+- Tầng tà khí mạnh: Sương đen và ánh sáng lạnh.
+- Tầng Boss: Ánh sáng tập trung, bầu không khí đặc biệt.
+
+Không cần dựng bản đồ riêng cho từng tầng.
+
+## 7.4. Phần thưởng
+
+- Vàng.
+- Kinh nghiệm.
+- Nguyên liệu nâng cấp.
+- Vé chiêu mộ.
+- Mảnh tùy tùng.
+- Vật phẩm đột phá.
+- Phần thưởng Boss.
+
+---
+
+# PHẦN 8. HỆ THỐNG CHIÊU MỘ – GACHA
+
+## 8.1. Tổng quan
+
+Tế Đàn Khai Bút là nơi người chơi triệu hồi tùy tùng.
+
+Hiệu ứng triệu hồi:
+- Cây bút thần xuất hiện.
+- Nét mực tạo thành vòng triệu hồi.
+- Bức tranh được vẽ ra.
+- Thẻ bài nhân vật xuất hiện.
+
+## 8.2. Chức năng
+
+- Quay x1.
+- Quay x10.
+- Banner thường.
+- Banner giới hạn.
+- Lịch sử chiêu mộ.
+- Tỷ lệ chiêu mộ.
+- Hệ thống bảo hiểm Pity.
+
+## 8.3. Hệ thống Pity
+
+Cần có:
+- Bộ đếm lượt quay.
+- Mốc bảo hiểm.
+- Cơ chế chuyển tiếp bảo hiểm giữa banner nếu thiết kế cho phép.
+- Thông tin tỷ lệ công khai.
+- Lịch sử kết quả.
+
+Các tỷ lệ và mốc Pity chưa được chốt, cần kiểm thử kinh tế trước khi phát hành.
+
+## 8.4. Banner nhân vật giới hạn
+
+Nhân vật giới hạn có thể xuất hiện trước trong các thử thách dưới dạng đối thủ hoặc Boss.
+
+Điều này giúp người chơi biết được:
+- Ngoại hình.
+- Kỹ năng.
+- Vai trò.
+- Cách phối hợp.
+
+Sau đó mới mở banner chiêu mộ.
+
+---
+
+# PHẦN 9. NÂNG CẤP VÀ PHÁT TRIỂN NHÂN VẬT
+
+## 9.1. Nâng cấp cấp độ
+
+Sử dụng:
+- Kinh nghiệm.
+- Vàng.
+- Nguyên liệu.
+
+## 9.2. Đột phá sao
+
+Khi có bản sao hoặc vật phẩm tương ứng, người chơi có thể đột phá.
+
+Đột phá có thể:
+- Tăng chỉ số.
+- Cải thiện kỹ năng.
+- Mở hiệu ứng nội tại.
+- Mở khóa ngoại hình hoặc hiệu ứng đặc biệt nếu được thiết kế.
+
+Cần tránh để việc đột phá là điều kiện bắt buộc để vượt toàn bộ nội dung PvE.
+
+## 9.3. Nâng cấp kỹ năng
+
+Mỗi tùy tùng có:
+- Một kỹ năng chung.
+- Hai kỹ năng riêng.
+
+Có thể nâng cấp riêng từng kỹ năng.
+
+## 9.4. Tượng Thế Thân
+
+Đây là cơ chế đặc biệt gắn với hệ Điêu Khắc.
+
+Các loại tượng có thể gồm:
+- Tượng Gỗ.
+- Tượng Gốm.
+- Tượng Đá.
+- Tượng Ngọc.
+- Tượng đặc biệt.
+
+Tượng có thể hỗ trợ chiến đấu bằng cách:
+- Chặn sát thương.
+- Thu hút mục tiêu.
+- Phản kích.
+- Phát nổ.
+- Tạo hiệu ứng hỗ trợ.
+
+Tượng có thể được xem là một đơn vị hoặc một cơ chế kỹ năng tùy cách triển khai. Cần tách dữ liệu tượng khỏi dữ liệu tùy tùng thông thường.
+
+---
+
+# PHẦN 10. VÕ ĐÀI VÀ BẠN BÈ
+
+## 10.1. Võ Đài PvP
+
+Người chơi lưu đội hình phòng thủ.
+
+Khi người khác thách đấu:
+- Hệ thống lấy dữ liệu đội hình phòng thủ.
+- AI điều khiển đội hình đó.
+- Kết quả được ghi nhận.
+- Người chơi nhận điểm xếp hạng và phần thưởng.
+
+Phiên bản đầu tiên nên dùng PvP bất đồng bộ, không cần chiến đấu thời gian thực.
+
+## 10.2. Bảng xếp hạng
+
+- Top 50.
+- Điểm xếp hạng.
+- Thông tin người chơi.
+- Đội hình phòng thủ.
+- Phần thưởng theo mùa.
+
+## 10.3. Bạn bè
+
+- Tìm kiếm bằng ID.
+- Gửi lời mời.
+- Chấp nhận hoặc từ chối.
+- Tặng điểm tình bạn.
+- Thách đấu giao hữu.
+- Xem đội hình của bạn bè theo quyền truy cập.
+
+---
+
+# PHẦN 11. SỰ KIỆN ĐỊNH KỲ
+
+Sự kiện sử dụng lại các scene và tài nguyên hiện có để giảm chi phí phát triển.
+
+## 11.1. Boss Thế Giới – Họa Ma Giáng Thế
+
+- Mở theo lịch, ví dụ cuối tuần.
+- Người chơi tham gia gây sát thương.
+- Có giới hạn lượt hoặc số lượt đánh.
+- Xếp hạng theo sát thương.
+- Phần thưởng theo mốc và thứ hạng.
+
+## 11.2. Thí Luyện Hạn Chế Hệ
+
+Ví dụ:
+- Tuần 1: Mài Sắc và Điêu Khắc.
+- Tuần 2: Tơ Tằm và Thảo Mộc.
+
+Mục tiêu là khuyến khích người chơi xây dựng nhiều đội hình.
+
+## 11.3. Bảng Điểm Năng Động
+
+Nhiệm vụ định kỳ:
+- Đăng nhập.
+- Hoàn thành số trận nhất định.
+- Leo tầng tháp.
+- Tham gia Võ Đài.
+- Nâng cấp tùy tùng.
+
+Tích lũy điểm để nhận tài nguyên và mảnh tùy tùng.
+
+---
+
+# PHẦN 12. KINH TẾ GAME VÀ MONETIZATION
+
+## 12.1. Nguyên tắc
+
+Người chơi miễn phí có thể trải nghiệm và hoàn thành nội dung PvE nếu đầu tư thời gian và xây dựng đội hình hợp lý.
+
+Người chơi trả phí có thể:
+- Thu thập nhanh hơn.
+- Sở hữu nhân vật giới hạn.
+- Tăng tốc nâng cấp.
+- Sở hữu ngoại trang và hiệu ứng độc quyền.
+
+Không nên biến PvE thành nội dung bắt buộc phải nạp mới vượt qua.
+
+## 12.2. Nguồn thu
+
+1. Banner nhân vật giới hạn.
+2. Vé tháng.
+3. Battle Pass.
+4. Ngoại trang tùy tùng.
+5. Ngoại hình Tượng Thế Thân.
+6. Hiệu ứng kỹ năng và chiến đấu.
+7. Gói tài nguyên tăng tốc.
+
+## 12.3. Cân bằng
+
+- Người chơi F2P có khả năng thu thập nhân vật qua thời gian.
+- Người nạp có thể sở hữu nhanh hơn.
+- Nhân vật giới hạn không nên mạnh đến mức phá vỡ cân bằng.
+- Ngoại trang không tạo lợi thế chiến đấu không công bằng.
+- Tỷ lệ Gacha và Pity cần minh bạch.
+
+Các mức giá, tỷ lệ và tài nguyên sẽ được cân bằng ở giai đoạn sau, không cần triển khai ngay trong MVP.
+
+---
+
+# PHẦN 13. KIẾN TRÚC KỸ THUẬT VÀ QUẢN LÝ TÀI NGUYÊN
+
+## 13.1. Nguyên tắc phát triển
+
+- Module hóa.
+- Tách dữ liệu khỏi logic.
+- Tái sử dụng scene.
+- Tái sử dụng mô hình.
+- Tái sử dụng hoạt ảnh.
+- Dễ thay thế tài nguyên.
+- Không viết cứng dữ liệu nhân vật vào mã nguồn.
+
+## 13.2. Các module chính
+
+1. Hub Module.
+2. Character Module.
+3. Companion Management Module.
+4. Formation Module.
+5. Combat Module.
+6. Enemy AI Module.
+7. Tower Module.
+8. Gacha Module.
+9. Upgrade Module.
+10. PvP Module.
+11. Friend Module.
+12. Event Module.
+13. UI Module.
+14. Save/Data Module.
+
+## 13.3. Cấu trúc dữ liệu đề xuất
+
+### Character
+- character_id
+- name
+- element
+- rarity
+- role
+- base_stats
+- skill_ids
+- normal_appearance
+- corrupted_appearance
+- recruitment_config
+
+### Skill
+- skill_id
+- name
+- description
+- target_type
+- damage_type
+- effects
+- cooldown hoặc điều kiện sử dụng
+- animation_id
+- vfx_id
+
+### EnemyForm
+- enemy_form_id
+- character_id
+- enemy_type
+- appearance_id
+- skill_set
+- stat_modifier
+- encounter_tags
+
+### EnemyGroup
+- group_id
+- enemy_slots
+- difficulty
+- AI_profile
+- reward_table
+
+### Formation
+- formation_id
+- slot_id
+- character_id
+- position
+- team_id
+
+### TowerStage
+- stage_id
+- floor_number
+- enemy_group_id
+- difficulty_config
+- reward_table
+- boss_config
+
+### PlayerCompanion
+- player_id
+- character_id
+- level
+- star_rank
+- skill_levels
+- equipment nếu có
+
+## 13.4. Tái sử dụng nhân vật
+
+Một nhân vật có thể xuất hiện:
+- Trong danh sách tùy tùng.
+- Trong đội hình người chơi.
+- Trong đội hình đối thủ.
+- Dưới dạng Boss.
+- Trong banner Gacha.
+- Trong sự kiện.
+- Trong Võ Đài.
+
+Chỉ thay đổi trạng thái, chỉ số, bộ kỹ năng và ngoại hình phù hợp. Không tạo các bản sao dữ liệu độc lập nếu không cần thiết.
+
+---
+
+# PHẦN 14. QUY CHUẨN TÀI NGUYÊN HÌNH ẢNH VÀ HOẠT ẢNH
+
+## 14.1. Nhân vật chiến đấu
+
+Mỗi nhân vật quan trọng cần có:
+
+- Góc trước 3/4.
+- Góc sau 3/4.
+- Nền trong suốt hoặc nền chroma key để tách nhân vật.
+- Tỷ lệ khung hình và kích thước thống nhất.
+- Tư thế đứng chuẩn.
+- Chân và điểm tiếp xúc đất rõ ràng.
+
+## 14.2. Hoạt ảnh
+
+Các hoạt ảnh cơ bản:
+- Idle.
+- Basic Attack.
+- Skill 1.
+- Skill 2.
+- Hit.
+- Defeat.
+- Victory.
+
+Các hoạt ảnh được tạo riêng, sau đó đưa vào hệ thống chiến đấu.
+
+## 14.3. Quy chuẩn AI tạo hình và video
+
+- Giữ nhận diện nhân vật.
+- Không thay đổi trang phục tùy tiện.
+- Không tự ý thay đổi góc nhìn.
+- Giữ đúng hướng trước/sau theo phe.
+- Giữ chân tiếp xúc mặt đất.
+- Kết thúc hoạt ảnh trở về Idle.
+- Không thêm hiệu ứng nền nếu cần chroma key.
+- Không để nhân vật bị cắt mất vũ khí, tóc hoặc phụ kiện.
+
+## 14.4. Môi trường
+
+- Hub sử dụng 3D.
+- Sàn chiến đấu có mặt đất 3D rõ ràng.
+- Cảnh quan hậu cảnh có thể sử dụng mô hình 3D hoặc tranh nền phối hợp.
+- Ưu tiên tối ưu hiệu năng.
+- Không tạo quá nhiều vật thể không cần thiết.
+
+---
+
+# PHẦN 15. GIAI ĐOẠN PHÁT TRIỂN
+
+Không triển khai tất cả cùng lúc. Chia thành các giai đoạn có thể kiểm thử độc lập.
+
+## Giai đoạn 0 – Nền tảng dự án
+
+Mục tiêu:
+- Khởi tạo cấu trúc project.
+- Xác định engine và nền tảng chạy.
+- Xây dựng quy chuẩn asset.
+- Xây dựng hệ thống scene.
+- Thiết lập quản lý dữ liệu.
+
+Kết quả:
+- Project chạy được.
+- Có cấu trúc module rõ ràng.
+- Có thể thêm asset mới mà không sửa nhiều logic.
+
+## Giai đoạn 1 – Prototype chiến đấu
+
+Ưu tiên rất cao.
+
+Xây dựng:
+- Một sân đấu.
+- Camera chiến đấu cố định.
+- Sáu vị trí đội hình.
+- Một nhân vật người chơi.
+- Một nhân vật đối thủ.
+- Một Tà Linh.
+- Một kỹ năng đánh thường.
+- Một kỹ năng đặc biệt.
+- Hệ thống máu và lượt đánh.
+
+Kết quả:
+- Có thể chạy một trận chiến hoàn chỉnh.
+
+## Giai đoạn 2 – Hệ thống nhân vật
+
+- Quản lý danh sách tùy tùng.
+- Xem chi tiết nhân vật.
+- Hệ thống chỉ số.
+- Hệ thống kỹ năng.
+- Hệ thống đội hình.
+- Hoạt ảnh nhân vật.
+- Dữ liệu nhân vật bên ngoài code.
+
+Kết quả:
+- Có thể thêm nhiều nhân vật mà không phải viết lại hệ thống chiến đấu.
+
+## Giai đoạn 3 – Đối thủ và AI
+
+- Tà Linh.
+- Tà Nhân.
+- Tùy Tùng Bị Tha Hóa.
+- Boss.
+- AI lựa chọn kỹ năng.
+- Đội hình địch.
+- Bảng cấu hình trận đấu.
+
+Kết quả:
+- Có nhiều kiểu trận đấu và đội hình đối thủ.
+
+## Giai đoạn 4 – Tháp Vạn Quyển
+
+- Hệ thống tầng.
+- Độ khó.
+- Boss mỗi mốc.
+- Phần thưởng.
+- Lưu tiến trình.
+
+Kết quả:
+- Có vòng lặp PvE hoàn chỉnh.
+
+## Giai đoạn 5 – Hub 3D
+
+- Sân học viện.
+- Nhân vật chính.
+- Camera.
+- Di chuyển.
+- Bốn khu chức năng.
+- Tháp trung tâm.
+- Tương tác và dịch chuyển nhanh.
+
+Kết quả:
+- Có không gian trung tâm hoàn chỉnh.
+
+## Giai đoạn 6 – Gacha và nâng cấp
+
+- Banner.
+- Quay x1/x10.
+- Pity.
+- Quản lý tùy tùng.
+- Nâng cấp.
+- Đột phá sao.
+- Nâng kỹ năng.
+
+Kết quả:
+- Có vòng lặp sưu tầm và phát triển nhân vật.
+
+## Giai đoạn 7 – Sự kiện và PvP
+
+- Võ Đài bất đồng bộ.
+- Bảng xếp hạng.
+- Bạn bè.
+- Boss thế giới.
+- Thí luyện.
+- Sự kiện định kỳ.
+
+Kết quả:
+- Có hệ thống nội dung dài hạn.
+
+## Giai đoạn 8 – Hoàn thiện và phát hành
+
+- Tối ưu hiệu năng.
+- Kiểm tra lỗi.
+- Cân bằng nhân vật.
+- Cân bằng Gacha.
+- Lưu dữ liệu.
+- Kiểm thử giao diện.
+- Kiểm thử nhiều thiết bị.
+- Hoàn thiện âm thanh và hiệu ứng.
+
+---
+
+# PHẦN 16. PHẠM VI MVP – PHIÊN BẢN CHƠI ĐƯỢC ĐẦU TIÊN
+
+MVP không cần có toàn bộ game.
+
+MVP cần chứng minh được ba điều:
+1. Người chơi có thể di chuyển trong game.
+2. Người chơi có thể xây dựng đội hình và chiến đấu.
+3. Người chơi có thể nhận thưởng và nâng cấp nhân vật để tiếp tục chơi.
+
+### Các tính năng bắt buộc
+
+- Một Hub đơn giản.
+- Một sân chiến đấu.
+- Một hệ thống sáu vị trí.
+- Một nhân vật chính.
+- Ba tùy tùng mẫu.
+- Ba Tà Linh.
+- Một Tà Nhân.
+- Một Tùy Tùng Bị Tha Hóa.
+- Một Boss.
+- Auto Battle.
+- Một số kỹ năng cơ bản.
+- Một vài tầng Tháp Vạn Quyển.
+- Nhận thưởng.
+- Nâng cấp nhân vật.
+- Lưu dữ liệu cục bộ.
+
+### Chưa cần làm trong MVP
+
+- PvP online.
+- Bảng xếp hạng server.
+- Bạn bè.
+- Gacha có thanh toán.
+- Battle Pass.
+- Sự kiện thời gian thực.
+- 100 tầng tháp.
+- Hàng chục bản đồ.
+- Hàng chục Boss.
+- Cutscene và lồng tiếng.
+- Hệ thống bang hội.
+
+---
+
+# PHẦN 17. NGUYÊN TẮC PHÁT TRIỂN VÀ QUẢN LÝ PHẠM VI
+
+1. Không triển khai tất cả tính năng cùng lúc.
+2. Mỗi module phải chạy độc lập trước khi kết nối.
+3. Ưu tiên gameplay trước đồ họa hoàn thiện.
+4. Ưu tiên một trận chiến tốt hơn nhiều bản đồ chưa hoàn chỉnh.
+5. Tái sử dụng nhân vật và tài nguyên.
+6. Dữ liệu nhân vật phải có cấu trúc thống nhất.
+7. Không hard-code số lượng nhân vật hoặc vị trí đội hình.
+8. Không sao chép trực tiếp tài nguyên hoặc hình ảnh của trò chơi tham khảo.
+9. Mọi tính năng mới phải có lý do và không phá vỡ cấu trúc hiện có.
+10. Luôn kiểm thử sau mỗi module.
+
+---
+
+# PHẦN 18. NHỮNG QUYẾT ĐỊNH CẦN CHỐT TRONG QUÁ TRÌNH TRIỂN KHAI
+
+Các nội dung dưới đây đã có định hướng nhưng chưa nên tự ý coi là quyết định kỹ thuật cuối cùng:
+
+- Engine và nền tảng phát hành chính thức.
+- Cấu trúc số lượng nhân vật thực chiến trong sáu vị trí.
+- Nhân vật chính có tham gia chiến đấu hay không.
+- Cơ chế Tượng Thế Thân chiếm ô riêng hay hoạt động như kỹ năng.
+- Công thức sát thương và khắc chế hệ.
+- Cách tính lượt và tốc độ.
+- Tỷ lệ Gacha và Pity.
+- Công thức nâng cấp và đột phá.
+- Cấu trúc máy chủ và lưu dữ liệu online.
+- Cách thức mở khóa tùy tùng sau khi đánh bại.
+- Giá trị kinh tế và mô hình thanh toán.
+
+Không cần giải quyết tất cả ngay. Chỉ chốt khi module tương ứng bắt đầu được xây dựng.
+
+---
+
+# KẾT LUẬN
+
+Họa Hồn Lục được định hướng là một game chiến thuật sưu tầm nhân vật có Hub 3D, hệ thống chiến đấu theo lượt, đối thủ đa dạng, Tháp Vạn Quyển và hệ thống phát triển tùy tùng.
+
+Ba điểm nhận diện chính:
+
+**1. Không gian học viện 3D:** Người chơi tự do di chuyển và tương tác với các khu chức năng.
+
+**2. Hệ thống nhân vật hai phe:** Tà Linh, Tà Nhân và Tùy Tùng Bị Tha Hóa. Một số đối thủ có thể trở thành nhân vật người chơi sở hữu.
+
+**3. Chiến trường Cuộn Tranh:** Camera cố định nhìn từ trên cao, đội hình hai bên đối đầu, sáu vị trí gồm hai vị trí hàng trước và bốn vị trí hàng sau.
+
+Mục tiêu phát triển là một game có thể mở rộng lâu dài nhưng vẫn đủ nhỏ để một Solo Developer có thể hoàn thành từng phần.
+
+**Nguyên tắc cuối cùng: Xây dựng một gameplay hoàn chỉnh trước, sau đó mới mở rộng nội dung, nhân vật, đồ họa và các tính năng online.**

@@ -1,0 +1,262 @@
+{
+  "camera": {
+    "location": [
+      0.0,
+      -18.0,
+      18.0
+    ],
+    "target": [
+      0,
+      3,
+      0
+    ],
+    "angleToGround": 40.60129464500447,
+    "lens": 35,
+    "canvas": [
+      1920,
+      1080
+    ]
+  },
+  "positions": [
+    {
+      "id": "P1",
+      "row": "front",
+      "side": "player",
+      "groundAnchor": {
+        "x": 41,
+        "y": 60,
+        "world": [
+          -2.3985021114349365,
+          0.6965599060058594,
+          0.0
+        ]
+      },
+      "characterScale": 1.02,
+      "facing": "back",
+      "shadow": {
+        "width": 0.55,
+        "opacity": 0.23
+      }
+    },
+    {
+      "id": "P2",
+      "row": "front",
+      "side": "player",
+      "groundAnchor": {
+        "x": 62,
+        "y": 60,
+        "world": [
+          3.198002576828003,
+          0.6965599060058594,
+          0.0
+        ]
+      },
+      "characterScale": 1.02,
+      "facing": "back",
+      "shadow": {
+        "width": 0.55,
+        "opacity": 0.23
+      }
+    },
+    {
+      "id": "P3",
+      "row": "back",
+      "side": "player",
+      "groundAnchor": {
+        "x": 25,
+        "y": 77,
+        "world": [
+          -6.015837669372559,
+          -2.6156234741210938,
+          0.0
+        ]
+      },
+      "characterScale": 1.1,
+      "facing": "back",
+      "shadow": {
+        "width": 0.55,
+        "opacity": 0.23
+      }
+    },
+    {
+      "id": "P4",
+      "row": "back",
+      "side": "player",
+      "groundAnchor": {
+        "x": 42,
+        "y": 77,
+        "world": [
+          -1.9250679016113281,
+          -2.6156234741210938,
+          0.0
+        ]
+      },
+      "characterScale": 1.1,
+      "facing": "back",
+      "shadow": {
+        "width": 0.55,
+        "opacity": 0.23
+      }
+    },
+    {
+      "id": "P5",
+      "row": "back",
+      "side": "player",
+      "groundAnchor": {
+        "x": 60,
+        "y": 77,
+        "world": [
+          2.40633487701416,
+          -2.6156234741210938,
+          0.0
+        ]
+      },
+      "characterScale": 1.1,
+      "facing": "back",
+      "shadow": {
+        "width": 0.55,
+        "opacity": 0.23
+      }
+    },
+    {
+      "id": "P6",
+      "row": "back",
+      "side": "player",
+      "groundAnchor": {
+        "x": 77,
+        "y": 77,
+        "world": [
+          6.497104167938232,
+          -2.6156234741210938,
+          0.0
+        ]
+      },
+      "characterScale": 1.1,
+      "facing": "back",
+      "shadow": {
+        "width": 0.55,
+        "opacity": 0.23
+      }
+    },
+    {
+      "id": "E1",
+      "row": "front",
+      "side": "enemy",
+      "groundAnchor": {
+        "x": 42,
+        "y": 43,
+        "world": [
+          -2.3887827396392822,
+          4.806644439697266,
+          0.0
+        ]
+      },
+      "characterScale": 0.88,
+      "facing": "front",
+      "shadow": {
+        "width": 0.55,
+        "opacity": 0.23
+      }
+    },
+    {
+      "id": "E2",
+      "row": "front",
+      "side": "enemy",
+      "groundAnchor": {
+        "x": 62,
+        "y": 43,
+        "world": [
+          3.5831737518310547,
+          4.806644439697266,
+          0.0
+        ]
+      },
+      "characterScale": 0.88,
+      "facing": "front",
+      "shadow": {
+        "width": 0.55,
+        "opacity": 0.23
+      }
+    },
+    {
+      "id": "E3",
+      "row": "back",
+      "side": "enemy",
+      "groundAnchor": {
+        "x": 29,
+        "y": 28,
+        "world": [
+          -7.01615571975708,
+          9.353017807006836,
+          0.0
+        ]
+      },
+      "characterScale": 0.79,
+      "facing": "front",
+      "shadow": {
+        "width": 0.55,
+        "opacity": 0.23
+      }
+    },
+    {
+      "id": "E4",
+      "row": "back",
+      "side": "enemy",
+      "groundAnchor": {
+        "x": 43,
+        "y": 28,
+        "world": [
+          -2.3387184143066406,
+          9.353017807006836,
+          0.0
+        ]
+      },
+      "characterScale": 0.79,
+      "facing": "front",
+      "shadow": {
+        "width": 0.55,
+        "opacity": 0.23
+      }
+    },
+    {
+      "id": "E5",
+      "row": "back",
+      "side": "enemy",
+      "groundAnchor": {
+        "x": 58,
+        "y": 28,
+        "world": [
+          2.672821283340454,
+          9.353017807006836,
+          0.0
+        ]
+      },
+      "characterScale": 0.79,
+      "facing": "front",
+      "shadow": {
+        "width": 0.55,
+        "opacity": 0.23
+      }
+    },
+    {
+      "id": "E6",
+      "row": "back",
+      "side": "enemy",
+      "groundAnchor": {
+        "x": 72,
+        "y": 28,
+        "world": [
+          7.350257873535156,
+          9.353017807006836,
+          0.0
+        ]
+      },
+      "characterScale": 0.79,
+      "facing": "front",
+      "shadow": {
+        "width": 0.55,
+        "opacity": 0.23
+      }
+    }
+  ]
+}

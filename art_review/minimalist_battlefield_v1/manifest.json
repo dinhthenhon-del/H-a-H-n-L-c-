@@ -1,0 +1,755 @@
+{
+  "status": "awaiting_user_approval",
+  "game_integration": false,
+  "art_direction": "Character-first minimalist 2.5D mineral ink-wash",
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "palette": {
+    "Warm Xuan Paper": "#E9E0CC",
+    "Aged Paper": "#C8B99B",
+    "Ink Black": "#242521",
+    "Faded Ink": "#77766A",
+    "Cinnabar Red": "#A33A32",
+    "Mineral Green": "#607D77",
+    "Mist Blue": "#8393A0",
+    "Muted Mineral Gold": "#B49A65"
+  },
+  "camera": {
+    "lens_mm": 33.0,
+    "location": [
+      0.0,
+      -14.199999809265137,
+      4.550000190734863
+    ],
+    "rotation_euler": [
+      1.433730125427246,
+      -0.0,
+      0.0
+    ],
+    "sensor_width_mm": 36.0,
+    "same_as_previous_v3": true
+  },
+  "characters": [
+    {
+      "name": "Nguyen_Du",
+      "source": "public\\assets\\cropped\\cutout_nguyen_du.png",
+      "foot_px": [
+        310,
+        735
+      ],
+      "height_px": 219,
+      "facing_left": false,
+      "bbox_px": [
+        256.8277130594727,
+        516,
+        363.1722869405273,
+        735
+      ]
+    },
+    {
+      "name": "Linh_Lung",
+      "source": "public\\assets\\combat\\battle_linh_lung.png",
+      "foot_px": [
+        570,
+        750
+      ],
+      "height_px": 234,
+      "facing_left": false,
+      "bbox_px": [
+        391.92734225621416,
+        516,
+        748.0726577437858,
+        750
+      ]
+    },
+    {
+      "name": "Trieu_Thi_Trinh",
+      "source": "public\\assets\\cropped\\cutout_ba_trieu.png",
+      "foot_px": [
+        500,
+        975
+      ],
+      "height_px": 265,
+      "facing_left": false,
+      "bbox_px": [
+        419.095406360424,
+        710,
+        580.904593639576,
+        975
+      ]
+    },
+    {
+      "name": "Tran_Nhan_Tong",
+      "source": "public\\assets\\cropped\\cutout_tran_nhan_tong.png",
+      "foot_px": [
+        290,
+        1002
+      ],
+      "height_px": 247,
+      "facing_left": false,
+      "bbox_px": [
+        220.17234965902045,
+        755,
+        359.8276503409795,
+        1002
+      ]
+    },
+    {
+      "name": "Tuong_The_Than",
+      "source": "public\\assets\\hoagioi\\tuong_the_than.png",
+      "foot_px": [
+        790,
+        885
+      ],
+      "height_px": 220,
+      "facing_left": false,
+      "bbox_px": [
+        704.4444444444445,
+        665,
+        875.5555555555555,
+        885
+      ]
+    },
+    {
+      "name": "Dinh_Bo_Linh",
+      "source": "public\\assets\\cropped\\cutout_dinh_bo_linh.png",
+      "foot_px": [
+        1120,
+        765
+      ],
+      "height_px": 235,
+      "facing_left": true,
+      "bbox_px": [
+        1051.8164910105393,
+        530,
+        1188.1835089894607,
+        765
+      ]
+    },
+    {
+      "name": "Mac_Huyen_Tu",
+      "source": "public\\assets\\combat\\battle_mac_huyen_tu.png",
+      "foot_px": [
+        1280,
+        970
+      ],
+      "height_px": 250,
+      "facing_left": true,
+      "bbox_px": [
+        1149.0685413005272,
+        720,
+        1410.9314586994728,
+        970
+      ]
+    },
+    {
+      "name": "Ly_Cong_Uan",
+      "source": "public\\assets\\combat\\battle_ly_cong_uan_side.png",
+      "foot_px": [
+        1510,
+        742
+      ],
+      "height_px": 226,
+      "facing_left": true,
+      "bbox_px": [
+        1449.8479087452472,
+        516,
+        1570.1520912547528,
+        742
+      ]
+    },
+    {
+      "name": "Thien_Su",
+      "source": "public\\assets\\combat\\battle_thien_su.png",
+      "foot_px": [
+        1590,
+        992
+      ],
+      "height_px": 248,
+      "facing_left": true,
+      "bbox_px": [
+        1520.7181208053692,
+        744,
+        1659.2818791946308,
+        992
+      ]
+    }
+  ],
+  "variants": {
+    "A_xuan_paper": {
+      "label": "A — Sân giấy tuyên tối giản",
+      "source_art_dimensions": [
+        1672,
+        941
+      ],
+      "environment_objects": 2,
+      "total_objects": 30,
+      "grade": {
+        "source_sky_mean_srgb": [
+          0.9278632402420044,
+          0.8162307143211365,
+          0.6617645621299744
+        ],
+        "source_floor_mean_srgb": [
+          0.8207917213439941,
+          0.6699031591415405,
+          0.4870450496673584
+        ],
+        "sky_linear_gain": [
+          0.9658247362938777,
+          1.1799894322777797,
+          1.5269155405176156
+        ],
+        "floor_linear_gain": [
+          0.9029347662999554,
+          1.1940153317049977,
+          1.6206935959006727
+        ],
+        "fog_overlay": false
+      },
+      "formation": [
+        {
+          "name": "Nguyen_Du",
+          "bbox_px": [
+            256.8277130594727,
+            516,
+            363.1722869405273,
+            735
+          ],
+          "facing_left": false
+        },
+        {
+          "name": "Linh_Lung",
+          "bbox_px": [
+            391.92734225621416,
+            516,
+            748.0726577437858,
+            750
+          ],
+          "facing_left": false
+        },
+        {
+          "name": "Trieu_Thi_Trinh",
+          "bbox_px": [
+            419.095406360424,
+            710,
+            580.904593639576,
+            975
+          ],
+          "facing_left": false
+        },
+        {
+          "name": "Tran_Nhan_Tong",
+          "bbox_px": [
+            220.17234965902045,
+            755,
+            359.8276503409795,
+            1002
+          ],
+          "facing_left": false
+        },
+        {
+          "name": "Tuong_The_Than",
+          "bbox_px": [
+            704.4444444444445,
+            665,
+            875.5555555555555,
+            885
+          ],
+          "facing_left": false
+        },
+        {
+          "name": "Dinh_Bo_Linh",
+          "bbox_px": [
+            1051.8164910105393,
+            530,
+            1188.1835089894607,
+            765
+          ],
+          "facing_left": true
+        },
+        {
+          "name": "Mac_Huyen_Tu",
+          "bbox_px": [
+            1149.0685413005272,
+            720,
+            1410.9314586994728,
+            970
+          ],
+          "facing_left": true
+        },
+        {
+          "name": "Ly_Cong_Uan",
+          "bbox_px": [
+            1449.8479087452472,
+            516,
+            1570.1520912547528,
+            742
+          ],
+          "facing_left": true
+        },
+        {
+          "name": "Thien_Su",
+          "bbox_px": [
+            1520.7181208053692,
+            744,
+            1659.2818791946308,
+            992
+          ],
+          "facing_left": true
+        }
+      ],
+      "shadow_anchors": [
+        {
+          "name": "Nguyen_Du",
+          "visible_foot_px": [
+            287.42670554948467,
+            731.6431637032496
+          ]
+        },
+        {
+          "name": "Linh_Lung",
+          "visible_foot_px": [
+            573.9635435050802,
+            743.2887189292543
+          ]
+        },
+        {
+          "name": "Trieu_Thi_Trinh",
+          "visible_foot_px": [
+            501.15318669080744,
+            964.5123674911661
+          ]
+        },
+        {
+          "name": "Tran_Nhan_Tong",
+          "visible_foot_px": [
+            272.47598037394,
+            993.4246745195288
+          ]
+        },
+        {
+          "name": "Tuong_The_Than",
+          "visible_foot_px": [
+            789.5872593718339,
+            872.7777777777778
+          ]
+        },
+        {
+          "name": "Dinh_Bo_Linh",
+          "visible_foot_px": [
+            1139.8959390498358,
+            758.2982021078735
+          ]
+        },
+        {
+          "name": "Mac_Huyen_Tu",
+          "visible_foot_px": [
+            1260.942801842471,
+            964.2882249560632
+          ]
+        },
+        {
+          "name": "Ly_Cong_Uan",
+          "visible_foot_px": [
+            1517.5842970717495,
+            736.4144486692015
+          ]
+        },
+        {
+          "name": "Thien_Su",
+          "visible_foot_px": [
+            1593.6475328480954,
+            986.5906040268457
+          ]
+        }
+      ]
+    },
+    "B_side_architecture": {
+      "label": "B — Sân đá, kiến trúc nhẹ hai bên",
+      "source_art_dimensions": [
+        1672,
+        941
+      ],
+      "environment_objects": 2,
+      "total_objects": 30,
+      "grade": {
+        "source_sky_mean_srgb": [
+          0.8805915117263794,
+          0.7606956362724304,
+          0.5972009301185608
+        ],
+        "source_floor_mean_srgb": [
+          0.7749395966529846,
+          0.6620398759841919,
+          0.5102192163467407
+        ],
+        "sky_linear_gain": [
+          1.087113004454567,
+          1.3820705428883688,
+          1.85
+        ],
+        "floor_linear_gain": [
+          1.027322537343734,
+          1.2256823867265605,
+          1.4657679772786245
+        ],
+        "fog_overlay": false
+      },
+      "formation": [
+        {
+          "name": "Nguyen_Du",
+          "bbox_px": [
+            256.8277130594727,
+            516,
+            363.1722869405273,
+            735
+          ],
+          "facing_left": false
+        },
+        {
+          "name": "Linh_Lung",
+          "bbox_px": [
+            391.92734225621416,
+            516,
+            748.0726577437858,
+            750
+          ],
+          "facing_left": false
+        },
+        {
+          "name": "Trieu_Thi_Trinh",
+          "bbox_px": [
+            419.095406360424,
+            710,
+            580.904593639576,
+            975
+          ],
+          "facing_left": false
+        },
+        {
+          "name": "Tran_Nhan_Tong",
+          "bbox_px": [
+            220.17234965902045,
+            755,
+            359.8276503409795,
+            1002
+          ],
+          "facing_left": false
+        },
+        {
+          "name": "Tuong_The_Than",
+          "bbox_px": [
+            704.4444444444445,
+            665,
+            875.5555555555555,
+            885
+          ],
+          "facing_left": false
+        },
+        {
+          "name": "Dinh_Bo_Linh",
+          "bbox_px": [
+            1051.8164910105393,
+            530,
+            1188.1835089894607,
+            765
+          ],
+          "facing_left": true
+        },
+        {
+          "name": "Mac_Huyen_Tu",
+          "bbox_px": [
+            1149.0685413005272,
+            720,
+            1410.9314586994728,
+            970
+          ],
+          "facing_left": true
+        },
+        {
+          "name": "Ly_Cong_Uan",
+          "bbox_px": [
+            1449.8479087452472,
+            516,
+            1570.1520912547528,
+            742
+          ],
+          "facing_left": true
+        },
+        {
+          "name": "Thien_Su",
+          "bbox_px": [
+            1520.7181208053692,
+            744,
+            1659.2818791946308,
+            992
+          ],
+          "facing_left": true
+        }
+      ],
+      "shadow_anchors": [
+        {
+          "name": "Nguyen_Du",
+          "visible_foot_px": [
+            287.42670554948467,
+            731.6431637032496
+          ]
+        },
+        {
+          "name": "Linh_Lung",
+          "visible_foot_px": [
+            573.9635435050802,
+            743.2887189292543
+          ]
+        },
+        {
+          "name": "Trieu_Thi_Trinh",
+          "visible_foot_px": [
+            501.15318669080744,
+            964.5123674911661
+          ]
+        },
+        {
+          "name": "Tran_Nhan_Tong",
+          "visible_foot_px": [
+            272.47598037394,
+            993.4246745195288
+          ]
+        },
+        {
+          "name": "Tuong_The_Than",
+          "visible_foot_px": [
+            789.5872593718339,
+            872.7777777777778
+          ]
+        },
+        {
+          "name": "Dinh_Bo_Linh",
+          "visible_foot_px": [
+            1139.8959390498358,
+            758.2982021078735
+          ]
+        },
+        {
+          "name": "Mac_Huyen_Tu",
+          "visible_foot_px": [
+            1260.942801842471,
+            964.2882249560632
+          ]
+        },
+        {
+          "name": "Ly_Cong_Uan",
+          "visible_foot_px": [
+            1517.5842970717495,
+            736.4144486692015
+          ]
+        },
+        {
+          "name": "Thien_Su",
+          "visible_foot_px": [
+            1593.6475328480954,
+            986.5906040268457
+          ]
+        }
+      ]
+    },
+    "C_wall_roof": {
+      "label": "C — Sân cổ phong, tường và mái đình",
+      "source_art_dimensions": [
+        1672,
+        941
+      ],
+      "environment_objects": 2,
+      "total_objects": 30,
+      "grade": {
+        "source_sky_mean_srgb": [
+          0.9106646776199341,
+          0.8043021559715271,
+          0.6506950259208679
+        ],
+        "source_floor_mean_srgb": [
+          0.7849944233894348,
+          0.6728748083114624,
+          0.5294377207756042
+        ],
+        "sky_linear_gain": [
+          1.0076240294043537,
+          1.219684713348816,
+          1.5850309255559025
+        ],
+        "floor_linear_gain": [
+          0.9980562390565485,
+          1.182349391496488,
+          1.3527391581487365
+        ],
+        "fog_overlay": false
+      },
+      "formation": [
+        {
+          "name": "Nguyen_Du",
+          "bbox_px": [
+            256.8277130594727,
+            516,
+            363.1722869405273,
+            735
+          ],
+          "facing_left": false
+        },
+        {
+          "name": "Linh_Lung",
+          "bbox_px": [
+            391.92734225621416,
+            516,
+            748.0726577437858,
+            750
+          ],
+          "facing_left": false
+        },
+        {
+          "name": "Trieu_Thi_Trinh",
+          "bbox_px": [
+            419.095406360424,
+            710,
+            580.904593639576,
+            975
+          ],
+          "facing_left": false
+        },
+        {
+          "name": "Tran_Nhan_Tong",
+          "bbox_px": [
+            220.17234965902045,
+            755,
+            359.8276503409795,
+            1002
+          ],
+          "facing_left": false
+        },
+        {
+          "name": "Tuong_The_Than",
+          "bbox_px": [
+            704.4444444444445,
+            665,
+            875.5555555555555,
+            885
+          ],
+          "facing_left": false
+        },
+        {
+          "name": "Dinh_Bo_Linh",
+          "bbox_px": [
+            1051.8164910105393,
+            530,
+            1188.1835089894607,
+            765
+          ],
+          "facing_left": true
+        },
+        {
+          "name": "Mac_Huyen_Tu",
+          "bbox_px": [
+            1149.0685413005272,
+            720,
+            1410.9314586994728,
+            970
+          ],
+          "facing_left": true
+        },
+        {
+          "name": "Ly_Cong_Uan",
+          "bbox_px": [
+            1449.8479087452472,
+            516,
+            1570.1520912547528,
+            742
+          ],
+          "facing_left": true
+        },
+        {
+          "name": "Thien_Su",
+          "bbox_px": [
+            1520.7181208053692,
+            744,
+            1659.2818791946308,
+            992
+          ],
+          "facing_left": true
+        }
+      ],
+      "shadow_anchors": [
+        {
+          "name": "Nguyen_Du",
+          "visible_foot_px": [
+            287.42670554948467,
+            731.6431637032496
+          ]
+        },
+        {
+          "name": "Linh_Lung",
+          "visible_foot_px": [
+            573.9635435050802,
+            743.2887189292543
+          ]
+        },
+        {
+          "name": "Trieu_Thi_Trinh",
+          "visible_foot_px": [
+            501.15318669080744,
+            964.5123674911661
+          ]
+        },
+        {
+          "name": "Tran_Nhan_Tong",
+          "visible_foot_px": [
+            272.47598037394,
+            993.4246745195288
+          ]
+        },
+        {
+          "name": "Tuong_The_Than",
+          "visible_foot_px": [
+            789.5872593718339,
+            872.7777777777778
+          ]
+        },
+        {
+          "name": "Dinh_Bo_Linh",
+          "visible_foot_px": [
+            1139.8959390498358,
+            758.2982021078735
+          ]
+        },
+        {
+          "name": "Mac_Huyen_Tu",
+          "visible_foot_px": [
+            1260.942801842471,
+            964.2882249560632
+          ]
+        },
+        {
+          "name": "Ly_Cong_Uan",
+          "visible_foot_px": [
+            1517.5842970717495,
+            736.4144486692015
+          ]
+        },
+        {
+          "name": "Thien_Su",
+          "visible_foot_px": [
+            1593.6475328480954,
+            986.5906040268457
+          ]
+        }
+      ]
+    }
+  },
+  "preserved": "All previous scenes, sprites, gameplay, formation system and Battle HUD",
+  "original_environment_art": "Built-in imagegen; prompts and untouched source paintings in source/",
+  "blender_role": "New empty scenes, fixed perspective camera, projected horizontal floor, original sprite cards, contact and ambient shadows. Only two environmental surfaces per scene.",
+  "no_fog_overlay": true,
+  "no_character_repainting_or_recoloring": true,
+  "limitation": "Fixed-camera 2.5D proof. Architecture is painted on the background, not modeled as free-camera 3D. No live HUD or skill animation integration at this stage."
+}
